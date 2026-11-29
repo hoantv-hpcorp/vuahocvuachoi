@@ -6,7 +6,7 @@ import { AppBar } from "@/components/AppBar";
 import { CloseIcon } from "@/components/CloseIcon";
 import { Device } from "@/components/Device";
 import { Explanation } from "@/components/Explanation";
-import { questionTextWithoutChoices } from "@/lib/question-text";
+import { questionDisplayText } from "@/lib/question-text";
 import { finishReview, setOverride } from "./actions";
 
 type Question = { id: string; number: number; topic: string; type: "MCQ" | "FILL"; contentText: string; correctAnswer: string; images: string[]; options: { position: number; text: string | null; image: string | null }[]; answer: string | null; systemCorrect: boolean; overrideCorrect: boolean | null; points: number };
@@ -43,7 +43,7 @@ export function Review({ attemptId, title, questions }: { attemptId: string; tit
   return <Device><AppBar><div className="title title-sm">Cùng xem lại bài làm</div><span className="spacer"/><span className="savedot" aria-live="polite">{pending ? "Đang lưu…" : error ? "Chưa lưu" : "Đã lưu"}</span><Link href="/exams" className="btn btn-ghost close-btn" aria-label="Thoát" onClick={e => { if (pendingRef.current) e.preventDefault(); }}><CloseIcon /></Link></AppBar>
     <div className="body padless-bottom"><div className="card rev-hero"><h1>Con đã rất cố gắng!</h1><p>{title} · Cùng xem lại từng câu để hiểu bài hơn nhé.</p></div><div className="rev-list">{questions.map(q => <article className={`card rev-row${marks[q.id] ? "" : " needs-review"}`} key={q.id}>
       <div className="head"><span className="rev-q-label">Câu {q.number} · {q.topic}</span><span className={`pill ${marks[q.id] ? "pill-ok" : "pill-look"}`}>{marks[q.id] ? "Đúng" : "Cùng xem lại"}</span></div>
-      <div className="q question-text">{q.type === "MCQ" ? questionTextWithoutChoices(q.contentText, q.options) : q.contentText}</div>
+      <div className="q question-text">{questionDisplayText(q)}</div>
       {(figureUrls.get(q.id)?.images ?? q.images).map((src, i) => <div className="figure" key={src}><img src={src} alt={`Hình minh họa ${i + 1} cho câu ${q.number}`} /></div>)}
       <div className="ans-line"><span>Con trả lời: <b>{displayAnswer(q, q.answer)}</b></span><span>Đáp án: <b>{displayAnswer(q, q.correctAnswer)}</b></span></div>
       <div className="rev-tools"><div className="seg" role="group" aria-label={`Đánh giá câu ${q.number}`}><button type="button" disabled={!!pending} aria-pressed={!marks[q.id]} className={!marks[q.id] ? "on-bad" : ""} onClick={() => void mark(q, false)}>Đánh dấu sai</button><button type="button" disabled={!!pending} aria-pressed={marks[q.id]} className={marks[q.id] ? "on-ok" : ""} onClick={() => void mark(q, true)}>Đánh dấu đúng</button></div><Explanation attemptId={attemptId} questionId={q.id} number={q.number} /></div>

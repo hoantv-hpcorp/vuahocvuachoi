@@ -1,5 +1,16 @@
 type Option = { position: number; text: string | null };
 
+/** Drop a printed "2. " / "2) " prefix that repeats the question's own number. */
+export function questionTextWithoutNumber(content: string, number: number): string {
+  return content.replace(new RegExp(`^\\s*${number}\\s*[.)]\\s+`), "");
+}
+
+/** The question text as shown to the child: no repeated number, and no choice block that duplicates the options. */
+export function questionDisplayText(q: { number: number; type: "MCQ" | "FILL"; contentText: string; options: Option[] }): string {
+  const text = questionTextWithoutNumber(q.contentText, q.number);
+  return q.type === "MCQ" ? questionTextWithoutChoices(text, q.options) : text;
+}
+
 /** Hide the printed choice block only when it agrees with the separately stored options. */
 export function questionTextWithoutChoices(content: string, options: Option[]): string {
   if (options.length < 2 || options.some((option, i) => option.position !== i + 1)) return content;

@@ -1,0 +1,1 @@
+ALTER TABLE "attempts" ADD COLUMN "active_ms" INTEGER NOT NULL DEFAULT 0;

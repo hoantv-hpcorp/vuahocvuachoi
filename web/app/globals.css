@@ -823,6 +823,54 @@ svg.ic.sm {
   white-space: nowrap;
 }
 
+/* Floats below the app bar, outside the scrolling body, so it stays visible. */
+.timer-dock {
+  position: relative;
+  height: 0;
+  z-index: 5;
+}
+
+.timer-dock .exam-timer {
+  position: absolute;
+  top: 10px;
+  right: 26px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px 2px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  box-shadow: 0 6px 14px -8px rgba(90, 50, 20, 0.35);
+  font-size: 19px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.timer-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--primary-deep);
+  cursor: pointer;
+}
+
+.timer-reset:hover {
+  background: var(--primary-tint);
+}
+
+/* Keep the progress row clear of the floating timer. */
+.q-progress.has-timer {
+  padding-right: 170px;
+}
+
 .section-cap {
   font-size: 13px;
   font-weight: 800;
@@ -1531,6 +1579,10 @@ svg.ic.sm {
 
   .savedot {
     font-size: 12px;
+  }
+
+  .timer-dock .exam-timer {
+    right: 18px;
   }
 
   .body {
