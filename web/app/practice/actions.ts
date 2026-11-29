@@ -33,6 +33,20 @@ export async function saveAnswer(attemptId: string, questionId: string, rawAnswe
   });
 }
 
+export async function saveActiveTime(attemptId: string, activeMs: number, reset = false) {
+  const user = await currentUser();
+  if (!Number.isSafeInteger(activeMs) || activeMs < 0) throw new Error("Invalid time");
+  const attempt = await prisma.attempt.findFirst({ where: { id: attemptId, status: "IN_PROGRESS", profile: { userId: user.id } }, select: { startedAt: true } });
+  if (!attempt) throw new Error("Attempt unavailable");
+  if (reset) {
+    await prisma.attempt.updateMany({ where: { id: attemptId, status: "IN_PROGRESS" }, data: { activeMs: 0 } });
+    return;
+  }
+  // Active time can never exceed wall-clock time since the attempt started, and it only moves forward.
+  const next = Math.min(activeMs, Date.now() - attempt.startedAt.getTime(), 2_147_483_647);
+  await prisma.attempt.updateMany({ where: { id: attemptId, status: "IN_PROGRESS", activeMs: { lt: next } }, data: { activeMs: next } });
+}
+
 export async function submitAttempt(attemptId: string) {
   const user = await currentUser();
   await prisma.$transaction(async tx => {

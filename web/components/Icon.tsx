@@ -12,7 +12,8 @@ export type IconName =
   | "help"
   | "bulb"
   | "sparkle"
-  | "plus";
+  | "plus"
+  | "reset";
 
 const paths: Record<IconName, ReactNode> = {
   book: (
@@ -63,6 +64,12 @@ const paths: Record<IconName, ReactNode> = {
   ),
   sparkle: <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  reset: (
+    <>
+      <path d="M3 12a9 9 0 1 0 2.6-6.4L3 8" />
+      <path d="M3 3v5h5" />
+    </>
+  ),
 };
 
 type IconProps = {

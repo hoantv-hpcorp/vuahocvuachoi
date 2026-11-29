@@ -136,6 +136,7 @@ model Attempt {
   examId      String          @map("exam_id")
   status      AttemptStatus   @default(IN_PROGRESS)
   startedAt   DateTime        @default(now()) @map("started_at")
+  activeMs    Int             @default(0) @map("active_ms")
   submittedAt DateTime?       @map("submitted_at")
   reviewedAt  DateTime?       @map("reviewed_at")
   updatedAt   DateTime        @updatedAt @map("updated_at")
