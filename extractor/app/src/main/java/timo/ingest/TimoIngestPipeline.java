@@ -199,7 +199,7 @@ public final class TimoIngestPipeline {
         return trimWhite(page.getSubimage(px, py, px2 - px, py2 - py));
     }
 
-    /** Crop transparent/white margins so an option image is just the figure, whatever its font metrics. */
+    /** Crop white margins around the visible content. */
     private static BufferedImage trimWhite(BufferedImage img) {
         int minX = img.getWidth(), minY = img.getHeight(), maxX = -1, maxY = -1;
         int[] row = new int[img.getWidth()];
@@ -282,7 +282,8 @@ public final class TimoIngestPipeline {
 
     private void upload(PDFRenderer r, Map<Integer, BufferedImage> cache, ExamRange e, Block b, long qid,
                         String snapRole, String figRole, List<Found> imgs) throws Exception {
-        putPng(e, b.number, qid, snapRole, 1, snapshot(r, cache, b));
+        BufferedImage rendered = snapshot(r, cache, b);
+        putPng(e, b.number, qid, snapRole, 1, rendered);
 
         int seq = 1;
         Set<String> seen = new HashSet<>();
@@ -296,6 +297,19 @@ public final class TimoIngestPipeline {
             byte[] bytes = png(bi);
             if (!seen.add(sha256(bytes))) continue;
             putPng(e, b.number, qid, figRole, seq++, bytes, bi.getWidth(), bi.getHeight());
+        }
+
+        // The square diagram in HEAT 4 question 16 is drawn as PDF paths below the glossary.
+        if (seq == 1 && figRole.equals("FIGURE") && e.round() == Round.HEAT
+                && e.examNo() == 4 && b.number == 16 && b.regions.size() == 1 && !b.lines.isEmpty()) {
+            float scale = DPI / 72f;
+            int snapshotTop = Math.max(0, Math.round((b.regions.getFirst().top() - 10) * scale));
+            int belowGlossary = Math.round((b.lines.getLast().top() + 6) * scale) - snapshotTop;
+            if (belowGlossary >= 0 && belowGlossary < rendered.getHeight()) {
+                BufferedImage figure = trimWhite(rendered.getSubimage(
+                        0, belowGlossary, rendered.getWidth(), rendered.getHeight() - belowGlossary));
+                if (figure != null) putPng(e, b.number, qid, figRole, 1, figure);
+            }
         }
     }
 

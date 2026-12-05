@@ -1,0 +1,560 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - link "Toey Toey." [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img "Toey" [ref=e6]
+          - generic [ref=e7]: Toey.
+        - generic [ref=e8]:
+          - generic [ref=e9]:
+            - button "Chuyển sang chế độ tối" [ref=e10] [cursor=pointer]
+            - combobox "Ngôn ngữ" [ref=e13] [cursor=pointer]:
+              - generic: vi
+          - link "Đăng nhập" [ref=e19] [cursor=pointer]:
+            - /url: /login
+          - link "Bắt đầu miễn phí" [ref=e23] [cursor=pointer]:
+            - /url: /signup
+          - button "Menu" [ref=e24] [cursor=pointer]
+    - main [ref=e27]:
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - generic [ref=e31]: Luyện thi IELTS bằng AI · Chấm Writing & Speaking
+          - heading "Hiểu logic từng câu — AI chấm & giải thích." [level=1] [ref=e32]: Hiểu logic từng câu —AI chấm & giải thích.
+          - paragraph [ref=e33]: Luyện IELTS 4 kỹ năng với chấm band AI trên đề Mock Cam — kèm lộ trình thích ứng tới band mục tiêu.
+          - generic [ref=e34]:
+            - button "IELTS" [ref=e35] [cursor=pointer]
+            - button "TOEIC" [ref=e36] [cursor=pointer]
+            - button "JLPT" [ref=e37] [cursor=pointer]
+            - button "HSK" [ref=e38] [cursor=pointer]
+          - link "Bắt đầu miễn phí" [ref=e40] [cursor=pointer]:
+            - /url: /signup
+          - generic [ref=e41]:
+            - generic [ref=e42]: ✓ Miễn phí — không cần thẻ
+            - generic [ref=e43]: ✓ Đề Mock TOEIC & Mock Cam
+            - generic [ref=e44]: ✓ 13.900+ học viên
+        - generic [ref=e45]:
+          - button "Chương trình trước" [ref=e46] [cursor=pointer]: ‹
+          - generic [ref=e47]:
+            - generic [ref=e48]: toey.app/ielts · Speaking Part 2
+            - generic [ref=e54]:
+              - paragraph [ref=e55]: 🗣️ Mô tả một nơi bạn thích ghé thăm
+              - generic [ref=e56]:
+                - generic [ref=e57]:
+                  - text: Fluency
+                  - generic [ref=e58]: "6.5"
+                - generic [ref=e59]:
+                  - text: Lexical
+                  - generic [ref=e60]: "7.0"
+                - generic [ref=e61]:
+                  - text: Grammar
+                  - generic [ref=e62]: "6.0"
+                - generic [ref=e63]:
+                  - text: Pronunc.
+                  - generic [ref=e64]: "6.5"
+              - generic [ref=e65]:
+                - generic [ref=e66]: Band ước tính
+                - text: "6.5"
+              - generic [ref=e67]:
+                - generic [ref=e68]: "🤖 AI Coach:"
+                - text: Dùng thêm linking words để tăng Fluency lên 7.0.
+          - button "Chương trình tiếp" [ref=e69] [cursor=pointer]: ›
+      - generic [ref=e72]:
+        - generic [ref=e73]:
+          - paragraph [ref=e74]:
+            - generic [ref=e75]: 10.777+
+          - paragraph [ref=e76]: học viên đang luyện
+        - generic [ref=e77]:
+          - paragraph [ref=e78]:
+            - generic [ref=e79]: 309+
+          - paragraph [ref=e80]: đề Mock TOEIC, Mock Cam, JLPT & HSK
+        - generic [ref=e81]:
+          - paragraph [ref=e82]:
+            - generic [ref=e83]: 77%
+          - paragraph [ref=e84]: AI giải thích tiếng Việt
+      - generic [ref=e86]:
+        - heading "Xem thử bên trong Toey" [level=2] [ref=e87]
+        - paragraph [ref=e88]: Mỗi tab là một màn hình thật trong ứng dụng.
+        - generic [ref=e90]:
+          - button "IELTS" [pressed] [ref=e91] [cursor=pointer]
+          - button "TOEIC" [ref=e92] [cursor=pointer]
+          - button "JLPT" [ref=e93] [cursor=pointer]
+          - button "HSK" [ref=e94] [cursor=pointer]
+        - generic [ref=e95]:
+          - button "Chấm chi tiết" [ref=e96] [cursor=pointer]
+          - button "Thi thử" [ref=e97] [cursor=pointer]
+          - button "Lộ trình" [ref=e98] [cursor=pointer]
+          - button "Toey AI" [ref=e99] [cursor=pointer]
+          - button "Phát âm" [ref=e100] [cursor=pointer]
+          - button "Shadowing" [ref=e101] [cursor=pointer]
+          - button "Impromptu" [ref=e102] [cursor=pointer]
+          - button "Bài học" [ref=e103] [cursor=pointer]
+          - button "Tiến độ" [ref=e104] [cursor=pointer]
+        - region "Xem thử bên trong Toey" [ref=e105]:
+          - generic [ref=e106]:
+            - generic [ref=e107]: toey.app/ielts/feedback
+            - img "Chấm chi tiết" [ref=e113]
+          - button "Màn trước" [ref=e114] [cursor=pointer]: ‹
+          - button "Màn tiếp" [ref=e115] [cursor=pointer]: ›
+        - generic [ref=e116]:
+          - generic [ref=e117]:
+            - button [aria-hidden] [ref=e118] [cursor=pointer]
+            - button [aria-hidden] [ref=e119] [cursor=pointer]
+            - button [aria-hidden] [ref=e120] [cursor=pointer]
+            - button [aria-hidden] [ref=e121] [cursor=pointer]
+            - button [aria-hidden] [ref=e122] [cursor=pointer]
+            - button [aria-hidden] [ref=e123] [cursor=pointer]
+            - button [aria-hidden] [ref=e124] [cursor=pointer]
+            - button [aria-hidden] [ref=e125] [cursor=pointer]
+            - button [aria-hidden] [ref=e126] [cursor=pointer]
+          - generic [ref=e127]: 1 / 9
+        - paragraph [ref=e128]:
+          - generic [ref=e129]: 1 / 9 · Chấm chi tiết.
+          - text: Toey chỉ ra chính xác nơi bạn mất điểm — theo từng tiêu chí.
+      - generic [ref=e131]:
+        - heading "Chọn chương trình của bạn" [level=2] [ref=e132]
+        - paragraph [ref=e133]: Mỗi chương trình có lộ trình học riêng.
+        - generic [ref=e135]:
+          - generic [ref=e137]:
+            - generic [ref=e138]: Đang chạy
+            - heading "IELTS" [level=3] [ref=e143]
+            - paragraph [ref=e144]: Chấm band AI cho 4 kỹ năng với đề Mock Cam.
+            - list [ref=e145]:
+              - listitem [ref=e146]: ✓ Speaking & Writing chấm band
+              - listitem [ref=e147]: ✓ Diagnostic thích ứng
+              - listitem [ref=e148]: ✓ Đề Mock Cam
+            - link "Bắt đầu IELTS →" [ref=e149] [cursor=pointer]:
+              - /url: /ielts
+          - generic [ref=e151]:
+            - generic [ref=e152]: Đang chạy
+            - heading "TOEIC" [level=3] [ref=e156]
+            - paragraph [ref=e157]: Lên 800+ với lộ trình học riêng và đề Mock TOEIC.
+            - list [ref=e158]:
+              - listitem [ref=e159]: ✓ Đề Listening & Reading thật
+              - listitem [ref=e160]: ✓ Giải thích theo ngôn ngữ của bạn — Việt · Anh · Nhật…
+              - listitem [ref=e161]: ✓ Lộ trình theo ngày thi
+            - link "Bắt đầu TOEIC →" [ref=e162] [cursor=pointer]:
+              - /url: /toeic
+          - generic [ref=e164]:
+            - generic [ref=e165]: Mới · Đang chạy
+            - heading "JLPT" [level=3] [ref=e171]
+            - paragraph [ref=e172]: Tiếng Nhật N5–N1 với điểm dự đoán theo thang 180.
+            - list [ref=e173]:
+              - listitem [ref=e174]: ✓ Từ vựng · kanji · ngữ pháp · đề thi bấm giờ
+              - listitem [ref=e175]: ✓ Shadowing với video tiếng Nhật thật
+              - listitem [ref=e176]: ✓ Nghĩa & giải thích bằng tiếng Việt hoặc tiếng Anh
+            - link "Bắt đầu JLPT →" [ref=e177] [cursor=pointer]:
+              - /url: /jlpt
+          - generic [ref=e179]:
+            - generic [ref=e180]: Mới · Đang chạy
+            - heading "HSK" [level=3] [ref=e186]
+            - paragraph [ref=e187]: Tiếng Trung HSK 1–9 theo đề cương 2025, kèm âm Hán Việt.
+            - list [ref=e188]:
+              - listitem [ref=e189]: ✓ Từ vựng · chữ Hán · ngữ pháp · đề thi định dạng mới
+              - listitem [ref=e190]: ✓ Shadowing chấm thanh điệu từng âm tiết
+              - listitem [ref=e191]: ✓ Viết tay đúng thứ tự nét ngay trên điện thoại
+            - link "Bắt đầu HSK →" [ref=e192] [cursor=pointer]:
+              - /url: /hsk
+      - generic [ref=e194]:
+        - generic [ref=e195]: Shadowing
+        - heading "Shadowing với video thật — chấm phát âm theo từng câu" [level=2] [ref=e199]
+        - paragraph [ref=e200]: "Nghe một câu, nói theo, Toey cho biết bạn phát âm đúng tới đâu. Có trong mọi chương trình: chấm thử miễn phí, Pro chấm mọi câu bằng AI credits."
+        - generic [ref=e201]:
+          - generic [ref=e204]:
+            - button "IELTS ▶ đang phát 500+ video thật — nối âm & ngữ điệu cho Speaking Xem IELTS →" [pressed] [ref=e206] [cursor=pointer]:
+              - generic [ref=e207]:
+                - generic [ref=e208]: IELTS
+                - generic [ref=e209]: ▶ đang phát
+              - generic [ref=e210]: 500+ video thật — nối âm & ngữ điệu cho Speaking
+              - link "Xem IELTS →" [ref=e211]:
+                - /url: /ielts
+            - button "TOEIC 700+ video thật — luyện nghe & phát âm cho Listening, Speaking Xem TOEIC →" [ref=e213] [cursor=pointer]:
+              - generic [ref=e214]: TOEIC
+              - generic [ref=e216]: 700+ video thật — luyện nghe & phát âm cho Listening, Speaking
+              - link "Xem TOEIC →" [ref=e217]:
+                - /url: /toeic
+            - button "JLPT 319 video N5 → N1 — cả anime như Doraemon, One Piece Xem JLPT →" [ref=e219] [cursor=pointer]:
+              - generic [ref=e220]: JLPT
+              - generic [ref=e222]: 319 video N5 → N1 — cả anime như Doraemon, One Piece
+              - link "Xem JLPT →" [ref=e223]:
+                - /url: /jlpt
+            - button "HSK 200+ video tiếng Trung — chấm từng thanh điệu Xem HSK →" [ref=e225] [cursor=pointer]:
+              - generic [ref=e226]: HSK
+              - generic [ref=e228]: 200+ video tiếng Trung — chấm từng thanh điệu
+              - link "Xem HSK →" [ref=e229]:
+                - /url: /hsk
+          - generic [ref=e230]:
+            - generic [ref=e231]: toey.app/ielts/shadowing
+            - 'generic "Buổi shadowing IELTS: video phát và câu hiện tại được tô sáng" [ref=e237]'
+      - generic [ref=e240]:
+        - generic [ref=e242]:
+          - generic [ref=e243]: 3 bước · không cần thẻ
+          - heading "Bắt đầu trong 3 bước" [level=2] [ref=e244]
+        - paragraph [ref=e245]: Cùng một hành trình cho mọi chương trình — chạm một chương trình để xem.
+        - list [ref=e246]:
+          - listitem [ref=e247]:
+            - generic [ref=e248]:
+              - group "Chọn chương trình" [ref=e250]:
+                - button "IELTS" [pressed] [ref=e251] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=e256]: ✓
+                - button "TOEIC" [ref=e257] [cursor=pointer]
+                - button "JLPT" [ref=e261] [cursor=pointer]
+                - button "HSK" [ref=e267] [cursor=pointer]
+              - generic [ref=e273]:
+                - generic [ref=e274]: "1"
+                - generic [ref=e275]:
+                  - heading "Chọn chương trình" [level=3] [ref=e276]
+                  - paragraph [ref=e277]: Mỗi chương trình có lộ trình, đề thi và cách chấm riêng.
+            - generic [aria-hidden] [ref=e278]: ›
+          - listitem [ref=e279]:
+            - generic [ref=e280]:
+              - generic [ref=e282]:
+                - generic [ref=e283]: Câu 7/10
+                - paragraph [ref=e287]: ___ the cost, the plan was approved.
+                - generic [ref=e288]:
+                  - generic [ref=e289]: ✓ Despite
+                  - generic [ref=e290]: Although
+                  - generic [ref=e291]: However
+                  - generic [ref=e292]: Because
+                - generic [ref=e293]:
+                  - generic [ref=e294]:
+                    - generic [ref=e295]: band xuất phát
+                    - generic [ref=e296]: Band 6.0
+                  - generic [ref=e297]:
+                    - generic [ref=e298]: yếu nhất
+                    - generic [ref=e299]: Writing Task 2
+              - generic [ref=e300]:
+                - generic [ref=e301]: "2"
+                - generic [ref=e302]:
+                  - heading "Làm bài kiểm tra ngắn" [level=3] [ref=e303]
+                  - paragraph [ref=e304]: Vài câu theo đúng dạng đề. Toey tìm điểm xuất phát và kỹ năng bạn yếu nhất.
+            - generic [aria-hidden] [ref=e305]: ›
+          - listitem [ref=e306]:
+            - generic [ref=e307]:
+              - generic [ref=e309]:
+                - generic [aria-hidden] [ref=e310]:
+                  - generic [ref=e311]: ✓
+                  - generic [ref=e312]: ✓
+                  - generic [ref=e313]: ✓
+                  - generic [ref=e314]: •
+                - generic [ref=e318]:
+                  - generic [ref=e319]:
+                    - generic [aria-hidden] [ref=e320]: ✓
+                    - generic [ref=e321]: Ôn 18 từ vựng
+                  - generic [ref=e322]:
+                    - generic [aria-hidden] [ref=e323]: →
+                    - generic [ref=e324]: Task 2 · viết mở bài
+                  - generic [ref=e325]:
+                    - generic [aria-hidden] [ref=e326]: →
+                    - generic [ref=e327]: Reading · 13 câu
+                - generic [ref=e328]:
+                  - generic [aria-hidden] [ref=e329]: 🦊
+                  - generic [ref=e330]: Task 2 đang kéo band xuống — 2 tuần đầu tập trung lập luận.
+              - generic [ref=e331]:
+                - generic [ref=e332]: "3"
+                - generic [ref=e333]:
+                  - heading "Luyện mỗi ngày theo kế hoạch" [level=3] [ref=e334]
+                  - paragraph [ref=e335]: Kế hoạch đếm ngược đến ngày thi, tự điều chỉnh mỗi tuần. AI giải thích từng câu sai.
+        - link "Bắt đầu miễn phí →" [ref=e337] [cursor=pointer]:
+          - /url: /signup
+      - generic [ref=e339]:
+        - heading "Lộ trình học cá nhân hóa" [level=2] [ref=e340]
+        - paragraph [ref=e341]: Kế hoạch riêng cho từng mục tiêu. Chọn chương trình để xem trước.
+        - tablist "Lộ trình học cá nhân hóa" [ref=e343]:
+          - tab "IELTS" [selected] [ref=e344] [cursor=pointer]
+          - tab "TOEIC" [ref=e345] [cursor=pointer]
+          - tab "JLPT" [ref=e346] [cursor=pointer]
+          - tab "HSK" [ref=e347] [cursor=pointer]
+        - generic [ref=e348]:
+          - button "Chương trình trước" [ref=e349] [cursor=pointer]: ‹
+          - generic [ref=e350]:
+            - generic [ref=e351]:
+              - generic [ref=e352]:
+                - generic [ref=e353]:
+                  - paragraph [ref=e354]: Kế hoạch cá nhân
+                  - paragraph [ref=e355]: 15 tuần tới Band 7.5
+                  - paragraph [ref=e356]: Mỗi tuần nghiêng về kỹ năng yếu nhất · còn 7 tuần đến ngày thi
+                - generic [ref=e357]:
+                  - paragraph [ref=e358]: 6.5 → 7.5
+                  - paragraph [ref=e359]: Dự đoán → mục tiêu
+              - generic [ref=e361]:
+                - generic [ref=e362]: Tuần 8 / 15
+                - generic [ref=e363]: 47% chặng đường
+            - generic [ref=e367]:
+              - generic [aria-hidden] [ref=e368]: 🦊
+              - generic [ref=e369]:
+                - paragraph [ref=e370]: Điểm danh tuần này
+                - paragraph [ref=e371]: "Tuần nhẹ hơn: bạn nghỉ 3 ngày, nên Toey giảm tải và chia lại lịch đến ngày thi."
+            - generic [ref=e372]:
+              - paragraph [ref=e373]: Tuần này · từng ngày
+              - generic [ref=e374]:
+                - generic [ref=e375]:
+                  - generic [ref=e376]: T2
+                  - generic [ref=e377]: ✓
+                - generic [ref=e378]:
+                  - generic [ref=e379]: T3
+                  - generic [ref=e380]: ✓
+                - generic [ref=e381]:
+                  - generic [ref=e382]: T4
+                  - generic [ref=e383]: ✓
+                - generic [ref=e384]:
+                  - generic [ref=e385]: T5
+                  - generic [ref=e386]: ·
+                - generic [ref=e387]:
+                  - generic [ref=e388]: T6
+                  - generic [ref=e389]: •
+                - generic [ref=e390]: T7
+                - generic [ref=e393]: CN
+              - generic [ref=e396]:
+                - paragraph [ref=e397]: "Hôm nay · Trọng tâm: Listening"
+                - paragraph [ref=e398]: 0/3 xong
+              - list [ref=e399]:
+                - listitem [ref=e400]:
+                  - generic [aria-hidden] [ref=e401]: L
+                  - generic [ref=e402]:
+                    - generic [ref=e403]: Mock Cam 19 · Listening · Test 2
+                    - generic [ref=e404]: "Trọng tâm: trắc nghiệm"
+                  - generic [ref=e405]: Bắt đầu →
+                - listitem [ref=e406]:
+                  - generic [aria-hidden] [ref=e407]: V
+                  - generic [ref=e408]:
+                    - generic [ref=e409]: Ôn từ vựng
+                    - generic [ref=e410]: 17 từ đến hạn
+                - listitem [ref=e411]:
+                  - generic [aria-hidden] [ref=e412]: S
+                  - generic [ref=e413]:
+                    - generic [ref=e414]: Speaking · Part 2
+                    - generic [ref=e415]: Kỹ năng yếu nhất
+            - generic [ref=e417]:
+              - generic [ref=e418]: 🔒
+              - generic [ref=e419]:
+                - paragraph [ref=e420]: Mở khoá mọi tuần đến ngày thi
+                - paragraph [ref=e421]: Free có tuần này. Pro mở cả lộ trình theo band và đề Mock Cam.
+          - button "Chương trình tiếp" [ref=e422] [cursor=pointer]: ›
+      - generic [ref=e424]:
+        - generic [ref=e425]:
+          - generic [ref=e426]: ✨ Thử ngay — không cần đăng ký
+          - heading "AI Coach giải thích như một thầy giáo" [level=2] [ref=e427]
+          - paragraph [ref=e428]: Chọn một đáp án bên dưới. AI Coach sẽ giải thích bằng tiếng Việt vì sao đúng/sai — như một bài học mini.
+        - tablist "AI Coach giải thích như một thầy giáo" [ref=e430]:
+          - tab "IELTS" [ref=e431] [cursor=pointer]
+          - tab "TOEIC" [selected] [ref=e432] [cursor=pointer]
+          - tab "JLPT" [ref=e433] [cursor=pointer]
+          - tab "HSK" [ref=e434] [cursor=pointer]
+        - generic [ref=e435]:
+          - button "Chương trình trước" [ref=e436] [cursor=pointer]: ‹
+          - tabpanel "TOEIC" [ref=e437]:
+            - generic [ref=e438]:
+              - generic [ref=e439]:
+                - generic [ref=e440]: 📝 Reading · Part 5
+                - paragraph [ref=e441]: Câu ngữ pháp · 30 giây
+                - paragraph [ref=e442]:
+                  - text: The new marketing strategy
+                  - generic [ref=e443]: ____
+                  - text: approved by the board last week.
+                - generic [ref=e444]:
+                  - button "A A) was" [ref=e445] [cursor=pointer]:
+                    - generic [ref=e446]: A
+                    - generic [ref=e447]:
+                      - generic [ref=e448]: A)
+                      - text: was
+                  - button "B B) is" [ref=e449] [cursor=pointer]:
+                    - generic [ref=e450]: B
+                    - generic [ref=e451]:
+                      - generic [ref=e452]: B)
+                      - text: is
+                  - button "C C) has been" [ref=e453] [cursor=pointer]:
+                    - generic [ref=e454]: C
+                    - generic [ref=e455]:
+                      - generic [ref=e456]: C)
+                      - text: has been
+                  - button "D D) were" [ref=e457] [cursor=pointer]:
+                    - generic [ref=e458]: D
+                    - generic [ref=e459]:
+                      - generic [ref=e460]: D)
+                      - text: were
+              - generic [ref=e461]:
+                - generic [ref=e467]:
+                  - generic [ref=e468]: AI Coach
+                  - generic [ref=e469]: Powered by Gemini · giải thích tiếng Việt
+                - generic [ref=e470]:
+                  - generic [ref=e471]: ←
+                  - paragraph [ref=e472]: Chọn một đáp án để xem AI giải thích
+          - button "Chương trình tiếp" [ref=e473] [cursor=pointer]: ›
+        - paragraph [ref=e474]: Chỉ là một ví dụ — AI giải thích chi tiết mọi đáp án.
+      - region "Được hỗ trợ bởi" [ref=e475]:
+        - paragraph [ref=e476]: Được hỗ trợ bởi
+        - list [ref=e477]:
+          - listitem [ref=e478]:
+            - link "Google Cloud" [ref=e479] [cursor=pointer]:
+              - /url: https://cloud.google.com
+          - listitem [ref=e483]:
+            - link "Claude" [ref=e484] [cursor=pointer]:
+              - /url: https://www.anthropic.com/claude
+      - generic [ref=e489]:
+        - heading "Bắt đầu miễn phí ngay" [level=2] [ref=e490]
+        - paragraph [ref=e491]: Không cần thẻ. Học thử mọi chương trình, chỉ nâng cấp khi thấy Toey hợp với bạn.
+        - list [ref=e492]:
+          - listitem [ref=e493]: Không cần thẻ, không giới hạn thời gian
+          - listitem [ref=e497]: Học thử TOEIC, IELTS, JLPT và HSK
+          - listitem [ref=e501]: Chấm thử miễn phí vài câu shadowing
+        - link "Bắt đầu miễn phí →" [ref=e505] [cursor=pointer]:
+          - /url: /signup
+      - generic [ref=e508]:
+        - generic [ref=e509]:
+          - img "Han, người sáng lập Toey" [ref=e511]
+          - generic [ref=e512]:
+            - paragraph [ref=e513]:
+              - text: Han
+              - generic [ref=e514]: · Người sáng lập
+            - blockquote [ref=e515]: "\"Mình tự học tiếng Anh và tiếng Nhật một mình. Không trung tâm, không gia sư. Mình đạt 905 TOEIC, đỗ JLPT N2, và hiện đang luyện IELTS ngay trên Toey. Hồi tự học, mình luôn thiếu ba thứ: một lộ trình rõ ràng, lời giải thích dễ hiểu, và biết mình còn cách mục tiêu bao xa. Mình làm Toey để bạn có đủ cả ba.\""
+        - generic [ref=e516]:
+          - generic [ref=e517]:
+            - paragraph [ref=e522]: Gia sư AI 24/7
+            - paragraph [ref=e523]: Giải thích mọi thứ
+          - generic [ref=e524]:
+            - paragraph [ref=e528]: Lộ trình cá nhân hóa
+            - paragraph [ref=e529]: Theo mục tiêu của bạn
+          - generic [ref=e530]:
+            - paragraph [ref=e535]: Theo dõi tiến bộ
+            - paragraph [ref=e536]: Biết mình tiến tới đâu
+      - generic [ref=e539]:
+        - heading "Sẵn sàng chinh phục điểm mục tiêu?" [level=2] [ref=e540]
+        - paragraph [ref=e541]: Bắt đầu với bài đánh giá 5 phút — không cần thẻ tín dụng, không cần cài app.
+        - link "Bắt đầu miễn phí →" [ref=e543] [cursor=pointer]:
+          - /url: /signup
+        - generic [ref=e544]:
+          - generic [ref=e545]:
+            - generic [ref=e546]: ✓
+            - text: Miễn phí mãi mãi
+          - generic [ref=e547]:
+            - generic [ref=e548]: ✓
+            - text: Không quảng cáo trong gói Pro
+          - generic [ref=e549]:
+            - generic [ref=e550]: ✓
+            - text: Hỗ trợ 24h qua Facebook
+      - generic [ref=e552]:
+        - heading "Câu hỏi thường gặp" [level=2] [ref=e553]
+        - generic [ref=e554]:
+          - group [ref=e555]:
+            - generic "Toey khác các nền tảng khác thế nào?" [ref=e556] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e558]: ⌄
+          - group [ref=e559]:
+            - generic "AI chấm có chuẩn như giám khảo thật không?" [ref=e560] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e562]: ⌄
+          - group [ref=e563]:
+            - generic "Toey hỗ trợ những kỳ thi nào?" [ref=e564] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e566]: ⌄
+          - group [ref=e567]:
+            - generic "Có gói miễn phí không?" [ref=e568] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e570]: ⌄
+          - group [ref=e571]:
+            - generic "Tôi có thể hủy Pro bất cứ lúc nào không?" [ref=e572] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e574]: ⌄
+          - group [ref=e575]:
+            - generic "Toey có hỗ trợ tiếng Việt không?" [ref=e576] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e578]: ⌄
+    - contentinfo [ref=e579]:
+      - generic [ref=e580]:
+        - generic [ref=e581]:
+          - generic [ref=e582]:
+            - generic [ref=e583]:
+              - img "Toey" [ref=e584]
+              - generic [ref=e585]: Toey.
+            - paragraph [ref=e586]: Gia sư AI tiếng Anh của bạn cho TOEIC, IELTS và Speaking — luyện tập, feedback từ AI và lộ trình, tất cả trong một nơi.
+          - generic [ref=e587]:
+            - heading "Sản phẩm" [level=4] [ref=e588]
+            - list [ref=e589]:
+              - listitem [ref=e590]:
+                - link "Luyện nghe" [ref=e591] [cursor=pointer]:
+                  - /url: /toeic/mock-tests?skill=listening
+              - listitem [ref=e593]:
+                - link "Luyện đọc" [ref=e594] [cursor=pointer]:
+                  - /url: /toeic/mock-tests?skill=reading
+              - listitem [ref=e596]:
+                - link "Luyện nói" [ref=e597] [cursor=pointer]:
+                  - /url: /toeic/courses?skill=speaking
+              - listitem [ref=e599]:
+                - link "Luyện viết" [ref=e600] [cursor=pointer]:
+                  - /url: /toeic/courses?skill=writing
+              - listitem [ref=e602]:
+                - link "Ngữ pháp" [ref=e603] [cursor=pointer]:
+                  - /url: /toeic/ngu-phap
+              - listitem [ref=e605]:
+                - link "Từ vựng" [ref=e606] [cursor=pointer]:
+                  - /url: /toeic/vocab
+              - listitem [ref=e608]:
+                - link "Đề thi thử" [ref=e609] [cursor=pointer]:
+                  - /url: /toeic/exam
+          - generic [ref=e611]:
+            - heading "Tài nguyên" [level=4] [ref=e612]
+            - list [ref=e613]:
+              - listitem [ref=e614]:
+                - link "Blog" [ref=e615] [cursor=pointer]:
+                  - /url: /blog
+              - listitem [ref=e617]:
+                - link "Bài mẫu IELTS" [ref=e618] [cursor=pointer]:
+                  - /url: /en/ielts/samples
+              - listitem [ref=e620]:
+                - link "Công cụ IELTS" [ref=e621] [cursor=pointer]:
+                  - /url: /en/ielts/tools
+              - listitem [ref=e623]:
+                - link "Ngữ pháp JLPT" [ref=e624] [cursor=pointer]:
+                  - /url: /en/jlpt/grammar-points
+              - listitem [ref=e626]:
+                - link "Có gì mới" [ref=e627] [cursor=pointer]:
+                  - /url: /changelog
+              - listitem [ref=e629]:
+                - link "Lộ trình học" [ref=e630] [cursor=pointer]:
+                  - /url: /toeic/plan
+              - listitem [ref=e632]:
+                - link "Bảng giá" [ref=e633] [cursor=pointer]:
+                  - /url: /pricing
+          - generic [ref=e635]:
+            - heading "Về chúng tôi" [level=4] [ref=e636]
+            - list [ref=e637]:
+              - listitem [ref=e638]:
+                - link "Giới thiệu" [ref=e639] [cursor=pointer]:
+                  - /url: /about
+              - listitem [ref=e641]:
+                - link "Liên hệ" [ref=e642] [cursor=pointer]:
+                  - /url: /contact
+              - listitem [ref=e644]:
+                - link "Góp ý" [ref=e645] [cursor=pointer]:
+                  - /url: /feedback
+          - generic [ref=e647]:
+            - heading "Pháp lý" [level=4] [ref=e648]
+            - list [ref=e649]:
+              - listitem [ref=e650]:
+                - link "Terms of Service" [ref=e651] [cursor=pointer]:
+                  - /url: https://www.toey.app/terms
+              - listitem [ref=e653]:
+                - link "Privacy Policy" [ref=e654] [cursor=pointer]:
+                  - /url: https://www.toey.app/privacy
+              - listitem [ref=e656]:
+                - link "特定商取引法" [ref=e657] [cursor=pointer]:
+                  - /url: /commercial-disclosure
+        - generic [ref=e659]:
+          - paragraph [ref=e660]: © 2026 Toey. Bản quyền được bảo lưu.
+          - generic [ref=e661]:
+            - generic [ref=e662]:
+              - generic [ref=e663]: Ngôn ngữ
+              - combobox "Ngôn ngữ" [ref=e664]:
+                - option "Tiếng Việt" [selected]
+                - option "English"
+                - option "日本語"
+                - option "한국어"
+                - option "ไทย"
+            - generic [ref=e665]:
+              - link "TikTok" [ref=e666] [cursor=pointer]:
+                - /url: https://www.tiktok.com/@toeyapp
+              - link "Facebook" [ref=e669] [cursor=pointer]:
+                - /url: https://www.facebook.com/duc.hanthien
+        - generic [ref=e672]:
+          - paragraph [ref=e673]: IELTS is a registered trademark of the University of Cambridge, the British Council, and IDP Education Australia. This site and its owners are not affiliated, approved or endorsed by the University of Cambridge ESOL, the British Council, or IDP Education Australia.
+          - paragraph [ref=e674]: ETS®, TOEIC® and TOEFL® are registered trademarks of Educational Testing Service (ETS). This website is not endorsed or approved by ETS.
+          - paragraph [ref=e675]: JLPT (Japanese-Language Proficiency Test) is administered by the Japan Foundation and Japan Educational Exchanges and Services. This site is not affiliated with or endorsed by either organization.
+          - paragraph [ref=e676]: HSK (Hanyu Shuiping Kaoshi, the Chinese Proficiency Test) is administered by Chinese Testing International (CTI) on behalf of the Center for Language Education and Cooperation (CLEC). This site is not affiliated with or endorsed by either organization.
+  - button "Scroll to top"
+  - region "Notifications alt+T"
+  - alert [ref=e677]

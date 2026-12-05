@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết quả · Luyện đề cùng con</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  body { background: linear-gradient(180deg, #E2F2E9 0%, var(--paper) 60%); }
+  .res { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; text-align: center; }
+  .stars { display: flex; justify-content: center; gap: 10px; margin-bottom: 18px; }
+  .stars svg { width: 64px; height: 64px; }
+  .stars .mid { transform: translateY(-14px); width: 84px; height: 84px; }
+  .res h1 { font-size: 34px; letter-spacing: -.02em; }
+  .res > p { color: var(--ink-2); font-size: 17px; margin-top: 8px; }
+  .score { display: inline-flex; align-items: baseline; gap: 6px; margin-top: 24px; padding: 18px 30px; background: var(--card); border-radius: 24px; box-shadow: var(--shadow); }
+  .score .num { font-size: 64px; color: var(--leaf-deep); }
+  .score small { font-size: 22px; color: var(--ink-3); font-family: var(--display); }
+  .wins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; text-align: left; }
+  .win { padding: 18px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+  .win .ico { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; margin-bottom: 10px; }
+  .win b { display: block; font-size: 15px; }
+  .win span { font-size: 13px; color: var(--ink-2); }
+  .badge-earned { margin-top: 24px; display: flex; gap: 16px; align-items: center; text-align: left; padding: 18px 20px; border-radius: 22px; background: var(--sun-tint); border: 2px dashed var(--sun); }
+  .medal { width: 64px; height: 64px; border-radius: 50%; background: var(--sun); display: grid; place-items: center; color: #3D2A00; flex: none; box-shadow: 0 4px 0 #D99A12; }
+  .cta { display: flex; gap: 12px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+  .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .confetti i { position: absolute; width: 10px; height: 14px; border-radius: 3px; opacity: .85; animation: fall 3.2s ease-in forwards; }
+  @keyframes fall { from { transform: translateY(-40px) rotate(0); } to { transform: translateY(105vh) rotate(540deg); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
+  @media (max-width: 640px) { .wins { grid-template-columns: 1fr; } .res h1 { font-size: 27px; } }
+</style>
+</head>
+<body>
+<div class="confetti" id="cf"></div>
+<main class="res">
+  <div class="stars">
+    <svg viewBox="0 0 24 24" fill="#FFC23D" stroke="#D99A12" stroke-width="1.2"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+    <svg class="mid" viewBox="0 0 24 24" fill="#FFC23D" stroke="#D99A12" stroke-width="1.2"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+    <svg viewBox="0 0 24 24" fill="#EFECE3" stroke="#D6D1C2" stroke-width="1.2"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+  </div>
+  <h1>Hoàn thành rồi, Na ơi!</h1>
+  <p>Con đã làm xong cả 25 câu trong 48 phút. Cố gắng thật tuyệt!</p>
+  <div class="score"><span class="num">78</span><small>/ 100 điểm</small></div>
+  <p class="small faint" style="margin-top:10px">Điểm tạm tính, bố mẹ sẽ cùng con xem lại.</p>
+
+  <div class="wins">
+    <div class="win"><div class="ico" style="background:var(--leaf-tint);color:var(--leaf-deep)"><i data-i="check"></i></div><b>19 câu đúng</b><span>Nhiều hơn lần trước 3 câu</span></div>
+    <div class="win"><div class="ico" style="background:var(--sky-tint);color:var(--sky-deep)"><i data-i="chart"></i></div><b>Đếm hình: 5 / 5</b><span>Phần con làm tốt nhất</span></div>
+    <div class="win"><div class="ico" style="background:var(--berry-tint);color:var(--berry-deep)"><i data-i="retry"></i></div><b>6 câu cùng xem lại</b><span>Đã thêm vào "Ôn câu sai"</span></div>
+  </div>
+
+  <div class="badge-earned">
+    <div class="medal"><i data-i="target" class="lg"></i></div>
+    <div><span class="new-tag">Huy hiệu mới</span><b style="display:block;margin-top:6px;font-size:17px">Mắt tinh: đúng hết phần đếm hình</b><span class="small muted">+15 sao đã vào vườn của con</span></div>
+  </div>
+
+  <div class="cta">
+    <a class="btn btn-line btn-lg" href="home.html">Về trang chủ</a>
+    <a class="btn btn-primary btn-lg" href="pin.html"><i data-i="users"></i>Cùng bố mẹ xem lại</a>
+  </div>
+  <div class="note" style="text-align:left">Mới: màn hình kết quả riêng cho con, chỉ nêu điều tích cực + số câu "cùng xem lại" (không có từ "sai"). Sao 1–3 dựa trên tiến bộ so với lần trước của chính con, không so với bạn khác. Chi tiết từng câu nằm ở trang xem lại của bố mẹ.</div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+  const c = ['#FFC23D', '#1E8A5A', '#3A8AD6', '#D4436A', '#7357D1'], cf = document.getElementById('cf');
+  for (let i = 0; i < 60; i++) { const e = document.createElement('i'); e.style.left = Math.random() * 100 + 'vw'; e.style.background = c[i % 5]; e.style.animationDelay = Math.random() * 1.2 + 's'; cf.appendChild(e); }
+</script>
+</body>
+</html>

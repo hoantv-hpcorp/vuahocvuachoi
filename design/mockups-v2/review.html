@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xem lại bài · Luyện đề cùng con</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .layout > * { min-width: 0; }
+  .layout { display: grid; grid-template-columns: 1fr 320px; gap: 24px; align-items: start; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .qrow { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); margin-bottom: 12px; overflow: hidden; border-left: 5px solid var(--leaf); }
+  .qrow.bad { border-left-color: var(--berry); }
+  .qrow.changed { border-left-color: var(--sky); }
+  .qrow-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; cursor: pointer; }
+  .qrow-head .n { font-family: var(--display); font-weight: 800; font-size: 18px; width: 36px; }
+  .qrow-head .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-2); font-size: 14px; }
+  .qrow-head .time { font-size: 12px; color: var(--ink-3); display: inline-flex; gap: 4px; align-items: center; }
+  .qrow-body { padding: 4px 20px 20px 68px; display: none; }
+  .qrow.open .qrow-body { display: block; }
+  .qrow.open .chev { transform: rotate(180deg); }
+  .qtext { font-size: 17px; line-height: 1.55; }
+  .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .ans { padding: 12px 14px; border-radius: 14px; background: var(--paper); }
+  .ans .lbl { font-size: 12px; color: var(--ink-3); }
+  .ans b { display: block; font-size: 17px; margin-top: 2px; }
+  .ans.child.bad b { color: var(--berry-deep); }
+  .ans.right b { color: var(--leaf-deep); }
+  .tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+  .ai { margin-top: 14px; border-radius: 18px; background: var(--plum-tint); padding: 16px 18px; }
+  .ai-h { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--plum-deep); }
+  .ai-h .acts { margin-left: auto; display: flex; gap: 4px; }
+  .ai-h .acts button { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: var(--plum-deep); }
+  .ai-h .acts button:hover, .ai-h .acts button.on { background: rgba(115,87,209,.15); }
+  .ai ol { margin: 10px 0 0 20px; display: grid; gap: 6px; }
+  .ai .diagram { margin-top: 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .ai .diagram span { padding: 6px 10px; border-radius: 10px; background: var(--card); font-size: 13px; }
+  /* AI panel: toggled by "Giải thích đề" */
+  .ai { display: none; }
+  .ai.open { display: block; }
+  /* Video "Cách giải" panel */
+  .btn-video { background: var(--plum-tint); color: var(--plum-deep); transition: background .2s, color .2s, box-shadow .2s; }
+  .btn-video:hover { box-shadow: 0 0 0 3px rgba(115,87,209,.18); }
+  .btn-video.active { background: var(--plum); color: #fff; }
+  /* Collapsible video panel: animates height (0fr → 1fr), fade and slide */
+  .vid-wrap { display: grid; grid-template-rows: 0fr; margin-top: 0; opacity: 0; transform: translateY(-8px); visibility: hidden;
+    transition: grid-template-rows .38s cubic-bezier(.2,.7,.2,1), margin-top .38s cubic-bezier(.2,.7,.2,1), opacity .22s ease, transform .38s cubic-bezier(.2,.7,.2,1), visibility 0s linear .38s; }
+  .vid-wrap.open { grid-template-rows: 1fr; margin-top: 14px; opacity: 1; transform: none; visibility: visible;
+    transition: grid-template-rows .42s cubic-bezier(.2,.7,.2,1), margin-top .42s cubic-bezier(.2,.7,.2,1), opacity .3s ease .06s, transform .42s cubic-bezier(.2,.7,.2,1), visibility 0s; }
+  .vid-clip { min-height: 0; overflow: hidden; }
+  .vid { border-radius: 20px; background: var(--ink); color: #fff; padding: 14px; }
+  .vid-wrap .player { transform: scale(.97); transition: transform .45s cubic-bezier(.2,.7,.2,1) .08s; }
+  .vid-wrap.open .player { transform: none; }
+  @media (prefers-reduced-motion: reduce) { .vid-wrap, .vid-wrap.open, .vid-wrap .player { transition: none; } }
+  .vid-h { display: flex; align-items: center; gap: 10px; padding: 2px 4px 12px; }
+  .vid-h .ic { width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.1); display: grid; place-items: center; color: var(--sun); flex: none; }
+  .vid-h .ttl { min-width: 0; }
+  .vid-h .ttl b { display: block; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vid-h .ttl span { font-size: 12px; color: rgba(255,255,255,.6); }
+  .vid-h .x { margin-left: auto; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: rgba(255,255,255,.75); flex: none; }
+  .vid-h .x:hover { background: rgba(255,255,255,.1); color: #fff; }
+  .player { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #1F3A2E; cursor: pointer; }
+  .player .board { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .player .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.55)); }
+  .player .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 72px; height: 72px; border-radius: 50%; background: #fff; color: var(--leaf-deep); display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .15s; }
+  .player:hover .play { transform: translate(-50%,-50%) scale(1.06); }
+  .player .play svg { width: 30px; height: 30px; margin-left: 4px; fill: currentColor; }
+  .player .meta { position: absolute; left: 14px; right: 14px; bottom: 12px; display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .player .dur { margin-left: auto; padding: 3px 8px; border-radius: 6px; background: rgba(0,0,0,.65); font-weight: 600; }
+  .player .src { padding: 3px 8px; border-radius: 6px; background: rgba(0,0,0,.45); color: rgba(255,255,255,.85); }
+  .player iframe, .player > div:not([class]) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .player.playing { cursor: default; }
+  .player.playing .play, .player.playing .shade, .player.playing .meta, .player.playing .board { display: none; }
+
+  .chapters { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .chapters button { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 10px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.85); font-size: 13px; }
+  .chapters button:hover { background: rgba(255,255,255,.14); }
+  .chapters button .ts { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--sun); }
+  .chapters button.on { background: var(--sun); color: #3D2A00; }
+  .chapters button.on .ts { color: #3D2A00; }
+  .vid-f { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; padding: 0 2px; font-size: 12.5px; color: rgba(255,255,255,.7); }
+  .vid-f .seg { background: rgba(255,255,255,.08); padding: 3px; }
+  .vid-f .seg button { height: 30px; padding: 0 10px; color: rgba(255,255,255,.75); font-size: 12px; }
+  .vid-f .seg button.on { background: #fff; color: var(--ink); }
+  .vid-f .rate { display: inline-flex; gap: 2px; }
+  .vid-f .rate button { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: rgba(255,255,255,.75); }
+  .vid-f .rate button { transition: background .15s, color .15s, transform .15s; }
+  .vid-f .rate button:hover { background: rgba(255,255,255,.14); color: #fff; }
+  .vid-f .rate button:active { transform: scale(.9); }
+  .vid-f .rate button[data-vote=up].on { background: var(--leaf); color: #fff; }
+  .vid-f .rate button[data-vote=down].on { background: var(--berry); color: #fff; }
+  .vid-f .ask.thanks { color: #fff; font-weight: 600; }
+  .vid-f a { color: #fff; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+  .dur-tag { font-size: 11.5px; font-weight: 600; opacity: .8; padding-left: 7px; margin-left: 1px; border-left: 1px solid currentColor; }
+  .btn.novideo { cursor: not-allowed; }
+  .accept { margin-top: 14px; display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1.5px dashed var(--sky); background: var(--sky-tint); color: var(--sky-deep); font-size: 13.5px; }
+  .summary { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .big-score { display: flex; align-items: baseline; gap: 6px; }
+  .big-score .num { font-size: 52px; color: var(--leaf-deep); }
+  .topic { display: grid; grid-template-columns: 1fr 44px; gap: 6px 10px; align-items: center; font-size: 13px; margin-top: 10px; }
+  .topic .bar { grid-column: 1 / -1; height: 8px; }
+  textarea.input { height: 86px; padding: 12px 14px; resize: none; width: 100%; }
+  @media (max-width: 1100px) { .layout { grid-template-columns: minmax(0, 1fr); } .summary { position: static; } }
+  @media (max-width: 640px) { .qrow-body { padding-left: 20px; } .vid-wrap { margin-left: -10px; margin-right: -10px; } .vid { border-radius: 16px; padding: 10px; } .player .play { width: 60px; height: 60px; } .vid-f .ask { display: none; } .answers { grid-template-columns: 1fr; } .qrow-head .time { display: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside data-nav="parent" data-active="review"></aside>
+  <main class="main"><div class="wrap">
+    <div class="topbar">
+      <a class="btn btn-ghost btn-icon" href="parent-dashboard.html"><i data-i="left"></i></a>
+      <div><h1>Xem lại bài của Na</h1><div class="sub">TIMO Lớp 2 · Vòng Loại · Đề 3 · Nộp lúc 15:42, 29/11 · 48 phút</div></div>
+      <span class="spacer"></span>
+      <button class="btn btn-line btn-sm"><i data-i="print" class="sm"></i>In / PDF</button>
+    </div>
+
+    <div class="layout">
+      <section>
+        <div class="filters">
+          <button class="chip" data-pick="on">Tất cả · 25</button>
+          <button class="chip on" data-pick="on">Cùng xem lại · 6</button>
+          <button class="chip" data-pick="on"><i data-i="flag" class="sm"></i>Con đánh dấu · 2</button>
+          <button class="chip" data-pick="on"><i data-i="timer" class="sm"></i>Làm lâu · 3</button>
+          <button class="chip" data-pick="on">Bố mẹ đã sửa · 1</button>
+        </div>
+
+        <article class="qrow bad open">
+          <div class="qrow-head" onclick="this.parentElement.classList.toggle('open')">
+            <span class="n">9</span><span class="pill pill-berry">Cùng xem lại</span><span class="t">How many triangles are there in total?</span>
+            <span class="time"><i data-i="timer" class="sm"></i>4:12</span><i data-i="flag" class="sm" style="color:var(--berry)"></i><i data-i="down" class="sm chev"></i>
+          </div>
+          <div class="qrow-body">
+            <p class="qtext">Look at the picture below. How many triangles are there in total?</p>
+            <svg width="200" height="130" viewBox="0 0 260 170" fill="none" stroke="#1D2B24" stroke-width="2.5" stroke-linejoin="round" style="margin-top:12px"><path d="M130 12 20 158h220z"/><path d="M130 12 95 158"/><path d="M130 12 165 158"/><path d="M60 105h140"/></svg>
+            <div class="answers">
+              <div class="ans child bad"><span class="lbl">Con trả lời</span><b>C. 10</b></div>
+              <div class="ans right"><span class="lbl">Đáp án</span><b>D. 12</b></div>
+            </div>
+            <div class="tools">
+              <div class="seg"><button class="on-bad" data-pick="on-bad">Sai</button><button data-pick="on-bad">Đúng</button></div>
+              <button class="btn btn-sm btn-soft" style="background:var(--plum-tint);color:var(--plum-deep)" data-toggle="ai9"><i data-i="sparkle" class="sm"></i>Giải thích đề</button>
+              <button class="btn btn-sm btn-video" data-toggle="vid9" aria-controls="vid9"><i data-i="play" class="sm"></i>Cách giải<span class="dur-tag">2:07</span></button>
+              <button class="btn btn-sm btn-ghost"><i data-i="retry" class="sm"></i>Cho con làm lại</button>
+            </div>
+            <div class="vid-wrap" id="vid9"><div class="vid-clip"><div class="vid">
+              <div class="vid-h">
+                <span class="ic"><i data-i="bulb" class="sm"></i></span>
+                <div class="ttl"><b>Cách giải câu 9 · Đếm hình tam giác theo tầng</b><span>Bé Vẽ Vui · YouTube · 2:07</span></div>
+                <button class="x" title="Đóng video" onclick="document.querySelector('[data-toggle=vid9]').click()"><i data-i="x" class="sm"></i></button>
+              </div>
+              <div class="player" id="yt9" data-yt="H2Q8-zkuAEM" title="Phát video">
+                <img class="board" src="https://i.ytimg.com/vi/H2Q8-zkuAEM/maxresdefault.jpg" alt="" loading="lazy" style="object-fit:cover">
+                <div class="shade"></div>
+                <span class="play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
+                <div class="meta"><span class="src">Phát ngay tại đây</span><span class="dur">2:07</span></div>
+              </div>
+              <div class="chapters">
+                <button data-t="0"><span class="ts">0:00</span>Đọc đề</button>
+                <button data-t="25"><span class="ts">0:25</span>Đếm tầng dưới</button>
+                <button data-t="55"><span class="ts">0:55</span>Đếm tầng trên</button>
+                <button data-t="85"><span class="ts">1:25</span>Cộng lại = 12</button>
+                <button data-t="110"><span class="ts">1:50</span>Mẹo không bỏ sót</button>
+              </div>
+              <div class="vid-f">
+                <div class="seg"><button data-rate="0.75">0.75×</button><button class="on" data-rate="1">1×</button><button data-rate="1.25">1.25×</button></div>
+                <span class="ask">Video có giúp con hiểu bài?</span>
+                <div class="rate"><button title="Hữu ích" data-vote="up"><i data-i="up" class="sm"></i></button><button title="Chưa hữu ích" data-vote="down"><i data-i="downvote" class="sm"></i></button></div>
+                <span class="spacer"></span>
+                <a href="https://www.youtube.com/watch?v=H2Q8-zkuAEM" target="_blank" rel="noopener" title="Mở trên YouTube">Mở trên YouTube<i data-i="right" class="sm"></i></a>
+              </div>
+            </div></div></div>
+            <div class="note">Mới · "Cách giải" mở video YouTube nhúng ngay trong câu, không rời trang. Bấm nút là video tự phát; bấm lại / ✕ để đóng và tạm dừng, mở lại thì phát tiếp. Các mốc thời gian nhảy tới đúng đoạn giải. Dev: chỉ tải iframe <code>youtube-nocookie.com/embed/{id}?autoplay=1&amp;start=…&amp;rel=0&amp;playsinline=1</code> khi bấm nút (ảnh bìa trước đó). Câu chưa có video: nút mờ "Chưa có video" (xem câu 19).</div>
+            <div class="ai" id="ai9">
+              <div class="ai-h"><i data-i="sparkle" class="sm"></i>AI gợi ý cách giải · Hãy kiểm tra cùng con
+                <div class="acts"><button title="Nghe"><i data-i="sound" class="sm"></i></button><button title="Hữu ích" class="on"><i data-i="up" class="sm"></i></button><button title="Chưa đúng"><i data-i="downvote" class="sm"></i></button><button title="Tạo lại"><i data-i="retry" class="sm"></i></button></div>
+              </div>
+              <ol>
+                <li>Hai đường thẳng từ đỉnh chia hình lớn thành <b>3 phần</b>: số tam giác ở tầng dưới = 3 + 2 + 1 = <b>6</b>.</li>
+                <li>Đường ngang cắt thêm một tầng nữa, cũng có <b>6</b> tam giác (tính từ đỉnh xuống đường ngang).</li>
+                <li>Tổng cộng: 6 + 6 = <b>12</b> hình tam giác. Con đếm được 10 vì có thể đã bỏ sót 2 tam giác lớn.</li>
+              </ol>
+              <div class="diagram"><span>Tầng trên: 6</span><span>+</span><span>Tầng dưới: 6</span><span>=</span><span><b>12</b></span></div>
+            </div>
+            <div class="note">Mới: thời gian làm từng câu, câu con đã cắm cờ, đánh giá 👍/👎 + tạo lại lời giải AI, nút "Cho con làm lại" đưa câu vào Ôn câu sai.</div>
+          </div>
+        </article>
+
+        <article class="qrow changed open">
+          <div class="qrow-head" onclick="this.parentElement.classList.toggle('open')">
+            <span class="n">14</span><span class="pill pill-sky">Bố mẹ sửa: Đúng</span><span class="t">Write the number that comes next: 2, 5, 8, 11, …</span>
+            <span class="time"><i data-i="timer" class="sm"></i>1:05</span><i data-i="down" class="sm chev"></i>
+          </div>
+          <div class="qrow-body">
+            <p class="qtext">Write the number that comes next: 2, 5, 8, 11, …</p>
+            <div class="answers">
+              <div class="ans child"><span class="lbl">Con trả lời</span><b>fourteen</b></div>
+              <div class="ans right"><span class="lbl">Đáp án</span><b>14</b></div>
+            </div>
+            <div class="tools"><div class="seg"><button data-pick="on-ok">Sai</button><button class="on-ok" data-pick="on-ok">Đúng</button></div><span class="small faint">Hệ thống chấm: Sai</span></div>
+            <div class="accept"><i data-i="sparkle"></i><span>Lưu <b>"fourteen"</b> là đáp án được chấp nhận cho câu này? Lần sau hệ thống sẽ tự chấm đúng.</span><span class="spacer"></span><button class="btn btn-sm btn-line">Lưu đáp án</button></div>
+          </div>
+        </article>
+
+        <article class="qrow bad">
+          <div class="qrow-head" onclick="this.parentElement.classList.toggle('open')"><span class="n">17</span><span class="pill pill-gray">Bỏ trống</span><span class="t">Anna has 3 more stickers than Ben. Together they have 15 stickers…</span><span class="time"><i data-i="timer" class="sm"></i>0:20</span><i data-i="down" class="sm chev"></i></div>
+        </article>
+        <article class="qrow bad open">
+          <div class="qrow-head" onclick="this.parentElement.classList.toggle('open')"><span class="n">19</span><span class="pill pill-berry">Cùng xem lại</span><span class="t">Which shape comes next in the pattern?</span><span class="time"><i data-i="timer" class="sm"></i>2:40</span><i data-i="down" class="sm chev"></i></div>
+          <div class="qrow-body">
+            <p class="qtext">Which shape comes next in the pattern? ▲ ● ■ ▲ ● ■ ▲ …</p>
+            <div class="answers">
+              <div class="ans child bad"><span class="lbl">Con trả lời</span><b>A. ■</b></div>
+              <div class="ans right"><span class="lbl">Đáp án</span><b>B. ●</b></div>
+            </div>
+            <div class="tools">
+              <div class="seg"><button class="on-bad" data-pick="on-bad">Sai</button><button data-pick="on-bad">Đúng</button></div>
+              <button class="btn btn-sm btn-soft" style="background:var(--plum-tint);color:var(--plum-deep)"><i data-i="sparkle" class="sm"></i>Giải thích đề</button>
+              <button class="btn btn-sm btn-soft novideo" style="background:var(--paper-2);color:var(--ink-3)" disabled title="Câu này chưa có video cách giải"><i data-i="play" class="sm"></i>Chưa có video</button>
+              <button class="btn btn-sm btn-ghost"><i data-i="retry" class="sm"></i>Cho con làm lại</button>
+            </div>
+          </div>
+        </article>
+        <article class="qrow bad">
+          <div class="qrow-head" onclick="this.parentElement.classList.toggle('open')"><span class="n">22</span><span class="pill pill-berry">Cùng xem lại</span><span class="t">In how many ways can Tom choose 2 fruits from 4 different fruits?</span><span class="time"><i data-i="timer" class="sm"></i>5:30</span><i data-i="down" class="sm chev"></i></div>
+        </article>
+        <article class="qrow bad">
+          <div class="qrow-head" onclick="this.parentElement.classList.toggle('open')"><span class="n">24</span><span class="pill pill-gray">Bỏ trống</span><span class="t">A clock shows 3 o'clock. What time will it show after 10 hours?</span><span class="time"><i data-i="timer" class="sm"></i>0:12</span><i data-i="down" class="sm chev"></i></div>
+        </article>
+      </section>
+
+      <aside class="summary">
+        <div class="card">
+          <div class="tiny faint">Tổng điểm sau khi xem lại</div>
+          <div class="big-score"><span class="num">82</span><span class="faint">/ 100</span><span class="pill pill-sky" style="margin-left:auto">+4 do bố mẹ sửa</span></div>
+          <div class="divider"></div>
+          <div class="card-title" style="margin-bottom:4px"><h3 style="font-size:14px">Theo chủ đề</h3></div>
+          <div class="topic"><span>Số học</span><b>5/5</b><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="topic"><span>Đếm hình</span><b>4/5</b><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="topic"><span>Logic</span><b>4/5</b><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="topic"><span>Hình học</span><b>4/5</b><div class="bar sun"><i style="width:80%"></i></div></div>
+          <div class="topic"><span>Tổ hợp</span><b>2/5</b><div class="bar berry"><i style="width:40%"></i></div></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><h3 style="font-size:14px">Lời nhắn cho con</h3><span class="new-tag">Mới</span></div>
+          <textarea class="input">Con đếm hình rất giỏi! Tuần này mình cùng luyện thêm bài chọn đồ vật nhé 💚</textarea>
+          <div class="chips" style="margin-top:10px"><button class="chip">👏 Giỏi lắm</button><button class="chip">💪 Cố lên</button><button class="chip">🌱 Tiến bộ</button></div>
+        </div>
+        <button class="btn btn-primary btn-lg">Lưu kết quả</button>
+        <p class="tiny faint" style="text-align:center">Đã lưu tự động 2 thay đổi</p>
+      </aside>
+    </div>
+  </div></main>
+</div>
+<script src="assets/app.js"></script>
+<script>
+  // Lazy YouTube embed: cover image first, real player only after the click.
+  // Uses the official YouTube IFrame Player API so seek / speed / pause are reliable.
+  (function () {
+    const panel = document.getElementById("vid9");
+    const box = document.getElementById("yt9"), id = box.dataset.yt;
+    const chapters = [...panel.querySelectorAll("[data-t]")];
+    const rates = [...panel.querySelectorAll("[data-rate]")];
+    let player = null, ready = false, apiReady = null, rate = 1, startAt = 0, tick = null;
+
+    // Load https://www.youtube.com/iframe_api once, on first use.
+    function api() {
+      if (!apiReady) apiReady = new Promise(res => {
+        window.onYouTubeIframeAPIReady = res;
+        const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
+      });
+      return apiReady;
+    }
+    function markChapter(t) {
+      let cur = chapters[0];
+      chapters.forEach(c => { if (t >= +c.dataset.t) cur = c; });
+      chapters.forEach(c => c.classList.toggle("on", c === cur));
+    }
+    function markRate(r) { rates.forEach(b => b.classList.toggle("on", +b.dataset.rate === r)); }
+
+    async function load(start) {
+      if (player) return;
+      startAt = start || 0;
+      box.classList.add("playing");
+      const mount = document.createElement("div"); box.appendChild(mount);
+      await api();
+      player = new YT.Player(mount, {
+        host: "https://www.youtube-nocookie.com",
+        videoId: id,
+        playerVars: { autoplay: 1, start: startAt, rel: 0, playsinline: 1 },
+        events: {
+          onReady: e => {
+            ready = true;
+            e.target.getIframe().title = "Video cách giải";
+            e.target.setPlaybackRate(rate);
+            e.target.playVideo();
+            tick = setInterval(() => markChapter(player.getCurrentTime()), 500);
+          },
+          // Keep our speed buttons in sync if speed is changed from YouTube's own menu.
+          onPlaybackRateChange: e => { rate = e.data; markRate(rate); }
+        }
+      });
+    }
+    const whenReady = fn => { if (ready) fn(player); };
+
+    box.addEventListener("click", () => load(0));
+    chapters.forEach(b => b.addEventListener("click", () => {
+      const t = +b.dataset.t; markChapter(t);
+      if (!player) load(t); else whenReady(p => { p.seekTo(t, true); p.playVideo(); });
+    }));
+    rates.forEach(b => b.addEventListener("click", () => {
+      rate = +b.dataset.rate; markRate(rate);
+      whenReady(p => p.setPlaybackRate(rate));   // applied in onReady if the player isn't up yet
+    }));
+
+    // After app.js toggles the panel: pause when closing; play when opening
+    // (the button click counts as the user gesture browsers need for autoplay with sound).
+    document.querySelector("[data-toggle=vid9]").addEventListener("click", () => setTimeout(() => {
+      if (!panel.classList.contains("open")) { whenReady(p => p.pauseVideo()); return; }
+      if (!player) load(0); else whenReady(p => p.playVideo());
+      setTimeout(() => panel.scrollIntoView({ behavior: "smooth", block: "nearest" }), 380);
+    }));
+
+    // 👍 / 👎 feedback: click to choose, click again to undo.
+    const ask = panel.querySelector(".ask"), askText = ask.textContent;
+    panel.querySelectorAll(".rate button").forEach(b => b.addEventListener("click", () => {
+      const was = b.classList.contains("on");
+      panel.querySelectorAll(".rate button").forEach(x => x.classList.remove("on"));
+      if (!was) b.classList.add("on");
+      ask.textContent = was ? askText : (b.dataset.vote === "up" ? "Cảm ơn bố mẹ! 💚" : "Cảm ơn! Mình sẽ tìm video dễ hiểu hơn.");
+      ask.classList.toggle("thanks", !was);
+    }));
+
+    if (location.hash === "#play") document.querySelector("[data-toggle=vid9]").click();
+  })();
+</script>
+</body>
+</html>

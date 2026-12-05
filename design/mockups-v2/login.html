@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng nhập · Luyện đề cùng con</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .gate { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+  .hero { position: relative; overflow: hidden; background: var(--leaf); color: #fff; padding: 40px 48px; display: flex; flex-direction: column; }
+  .hero .brand-top { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+  .hero .brand-mark { background: #fff; color: var(--leaf); }
+  .hero h2 { font-family: var(--display); font-size: 44px; line-height: 1.05; margin-top: auto; max-width: 420px; }
+  .hero p { margin-top: 14px; max-width: 380px; opacity: .88; }
+  .hero ul { list-style: none; margin: 26px 0 auto; display: grid; gap: 12px; }
+  .hero li { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+  .hero li .ic { width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,.16); display: grid; place-items: center; flex: none; }
+  .hero .blob.a { width: 340px; height: 340px; right: -110px; top: -90px; background: rgba(255,255,255,.08); }
+  .hero .blob.b { width: 220px; height: 220px; right: 60px; bottom: -80px; background: var(--sun); opacity: .9; }
+  .hero .blob.c { width: 70px; height: 70px; right: 220px; bottom: 120px; background: rgba(255,255,255,.14); }
+
+  .pane { display: grid; place-items: center; padding: 32px 20px; }
+  .box { width: min(400px, 100%); }
+  .box h1 { font-size: 26px; letter-spacing: -.02em; }
+  .box .lead { color: var(--ink-2); margin-top: 6px; }
+  .step { display: none; }
+  .step.on { display: block; animation: in .28s cubic-bezier(.2,.7,.2,1); }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } }
+
+  .btn-google { width: 100%; background: var(--card); border: 1.5px solid var(--line-2); color: var(--ink); gap: 12px; }
+  .btn-google:hover { border-color: var(--ink-3); }
+  .btn-google svg { width: 20px; height: 20px; }
+  .or { display: flex; align-items: center; gap: 12px; margin: 22px 0; color: var(--ink-3); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .input { width: 100%; }
+  .input.err { border-color: var(--berry); box-shadow: 0 0 0 4px var(--berry-tint); }
+  .full { width: 100%; margin-top: 14px; }
+  .legal { margin-top: 22px; text-align: center; }
+  .legal a { color: var(--leaf-deep); font-weight: 600; }
+
+  .back { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-2); font-size: 13px; font-weight: 600; margin-bottom: 18px; }
+  .back:hover { color: var(--ink); }
+  .mail-ic { width: 64px; height: 64px; border-radius: 22px; background: var(--sky-tint); color: var(--sky-deep); display: grid; place-items: center; margin-bottom: 16px; }
+  .addr { color: var(--ink); font-weight: 600; }
+  .addr-edit { color: var(--leaf-deep); font-weight: 600; font-size: 13px; margin-left: 6px; }
+
+  .otp { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 24px; }
+  .otp input { width: 100%; aspect-ratio: 5/6; max-height: 64px; text-align: center; font-family: var(--display); font-size: 28px; font-weight: 700; border-radius: 14px; border: 1.5px solid var(--line-2); background: var(--card); caret-color: var(--leaf); }
+  .otp input:nth-child(3) { margin-right: 8px; }
+  .otp input:focus { outline: none; border-color: var(--leaf); box-shadow: 0 0 0 4px var(--leaf-tint); }
+  .otp input.filled { border-color: var(--ink-3); }
+  .otp.err input { border-color: var(--berry); background: var(--berry-tint); }
+  .otp.err { animation: shake .35s; }
+  .otp.ok input { border-color: var(--leaf); background: var(--leaf-tint); color: var(--leaf-deep); }
+  @keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+  .msg { min-height: 22px; margin-top: 10px; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  .msg.bad { color: var(--berry-deep); }
+  .msg.good { color: var(--leaf-deep); }
+  .resend { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; padding: 12px 14px; border-radius: 14px; background: var(--paper-2); font-size: 13px; color: var(--ink-2); }
+  .resend button { font-weight: 600; color: var(--leaf-deep); font-size: 13px; }
+  .resend button:disabled { color: var(--ink-3); cursor: default; }
+
+  .done { text-align: center; }
+  .done .ok-ic { width: 76px; height: 76px; border-radius: 50%; background: var(--leaf); color: #fff; display: grid; place-items: center; margin: 0 auto 18px; box-shadow: 0 0 0 10px var(--leaf-tint); }
+
+  .demo { margin-top: 26px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+
+  @media (max-width: 900px) {
+    .gate { grid-template-columns: 1fr; }
+    .hero { padding: 22px 20px 26px; }
+    .hero h2 { font-size: 28px; margin-top: 18px; }
+    .hero ul, .hero .blob.c { display: none; }
+    .hero .blob.b { width: 120px; height: 120px; right: -30px; bottom: -50px; }
+    .pane { place-items: start center; }
+  }
+</style>
+</head>
+<body>
+<main class="gate">
+  <aside class="hero">
+    <span class="blob a"></span><span class="blob b"></span><span class="blob c"></span>
+    <div class="brand-top"><span class="brand-mark"><i data-i="leaf"></i></span>Luyện đề cùng con</div>
+    <h2>Mỗi ngày một chút, vườn sao lớn dần.</h2>
+    <p>Đề thi thật, ôn câu sai và gợi ý AI để con tự tin hơn.</p>
+    <ul>
+      <li><span class="ic"><i data-i="users" class="sm"></i></span>Một tài khoản bố mẹ cho cả nhà</li>
+      <li><span class="ic"><i data-i="chart" class="sm"></i></span>Theo dõi tiến bộ của từng con</li>
+      <li><span class="ic"><i data-i="lock" class="sm"></i></span>Không cần mật khẩu</li>
+    </ul>
+  </aside>
+
+  <section class="pane"><div class="box">
+
+    <!-- Step 1: choose method -->
+    <div class="step on" id="s-start">
+      <h1>Chào bố mẹ 👋</h1>
+      <p class="lead">Đăng nhập hoặc tạo tài khoản mới để bắt đầu.</p>
+      <button class="btn btn-lg btn-google" style="margin-top:26px" onclick="go('s-done')">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        Tiếp tục với Google
+      </button>
+      <div class="or">hoặc dùng email</div>
+      <form onsubmit="sendCode(event)" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" id="email" type="email" inputmode="email" autocomplete="email" placeholder="bome@example.com">
+        </div>
+        <div class="msg bad" id="email-msg"></div>
+        <button class="btn btn-primary btn-lg full" type="submit"><i data-i="mail" class="sm"></i>Gửi mã đăng nhập</button>
+      </form>
+      <p class="tiny faint legal">Lần đầu dùng email này? Tài khoản sẽ được tạo tự động.<br>Tiếp tục nghĩa là bạn đồng ý với <a href="#">Điều khoản</a> và <a href="#">Chính sách bảo mật</a>.</p>
+      <div class="note">Một luồng chung cho đăng nhập và đăng ký: không có mật khẩu. Google → vào thẳng; email → nhận mã 6 số.</div>
+    </div>
+
+    <!-- Step 2: enter 6-digit code -->
+    <div class="step" id="s-code">
+      <button class="back" onclick="go('s-start')"><i data-i="left" class="sm"></i>Quay lại</button>
+      <div class="mail-ic"><i data-i="mail" class="lg"></i></div>
+      <h1>Kiểm tra hộp thư</h1>
+      <p class="lead">Chúng tôi đã gửi mã 6 số đến <span class="addr" id="addr">bome@example.com</span><button class="addr-edit" onclick="go('s-start')">Đổi</button></p>
+      <div class="otp" id="otp">
+        <input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Số thứ 1">
+        <input inputmode="numeric" maxlength="1" aria-label="Số thứ 2">
+        <input inputmode="numeric" maxlength="1" aria-label="Số thứ 3">
+        <input inputmode="numeric" maxlength="1" aria-label="Số thứ 4">
+        <input inputmode="numeric" maxlength="1" aria-label="Số thứ 5">
+        <input inputmode="numeric" maxlength="1" aria-label="Số thứ 6">
+      </div>
+      <div class="msg" id="otp-msg"></div>
+      <button class="btn btn-primary btn-lg full" id="verify" onclick="verify()" disabled style="opacity:.5">Đăng nhập</button>
+      <div class="resend"><span id="resend-t">Chưa nhận được? Gửi lại sau <b>0:45</b></span><button id="resend" disabled onclick="resend()">Gửi lại mã</button></div>
+      <p class="tiny faint" style="margin-top:12px">Mã có hiệu lực trong 10 phút. Hãy kiểm tra cả thư mục Spam / Quảng cáo.</p>
+      <div class="note">Dán mã cả 6 số cũng được; tự gửi khi đủ 6 số. Sai mã: rung nhẹ + thông báo, còn số lần thử. Sai 5 lần → khoá mã, yêu cầu gửi mã mới. Thử: <b>123456</b> là mã đúng.</div>
+    </div>
+
+    <!-- Step 3: success -->
+    <div class="step done" id="s-done">
+      <div class="ok-ic"><i data-i="check" class="lg"></i></div>
+      <h1>Đăng nhập thành công!</h1>
+      <p class="lead">Đang chuyển đến trang chọn người học…</p>
+      <a class="btn btn-primary btn-lg full" href="family.html">Tiếp tục<i data-i="right" class="sm"></i></a>
+      <div class="note" style="text-align:left">Tài khoản mới → đi tới tạo hồ sơ con đầu tiên. Tài khoản cũ → “Ai đang học?”.</div>
+    </div>
+
+    <div class="demo note-free">
+      <button class="chip" onclick="go('s-start')">1 · Chọn cách</button>
+      <button class="chip" onclick="fakeCode()">2 · Nhập mã</button>
+      <button class="chip" onclick="go('s-done')">3 · Xong</button>
+    </div>
+  </div></section>
+</main>
+<script src="assets/app.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const boxes = [...document.querySelectorAll('#otp input')];
+  let timer, tries = 0;
+
+  function go(id, quiet) {
+    document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s.id === id));
+    if (id === 's-code') { resetOtp(); startTimer(); setTimeout(() => boxes[0].focus(), 50); }
+    if (id === 's-start' && !quiet) setTimeout(() => $('email').focus(), 50);
+    document.querySelectorAll('.demo .chip').forEach((c, i) => c.classList.toggle('on', ['s-start','s-code','s-done'][i] === id));
+  }
+
+  function sendCode(e) {
+    e.preventDefault();
+    const v = $('email').value.trim();
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    $('email').classList.toggle('err', !ok);
+    $('email-msg').textContent = ok ? '' : (v ? 'Email chưa đúng định dạng, bố mẹ kiểm tra lại nhé.' : 'Vui lòng nhập email.');
+    if (!ok) return;
+    $('addr').textContent = v;
+    tries = 0;
+    go('s-code');
+  }
+  function fakeCode() { if (!$('email').value) $('email').value = 'bome@example.com'; $('addr').textContent = $('email').value; go('s-code'); }
+
+  function code() { return boxes.map(b => b.value).join(''); }
+  function resetOtp() {
+    boxes.forEach(b => { b.value = ''; b.classList.remove('filled'); b.disabled = false; });
+    $('otp').className = 'otp'; $('otp-msg').className = 'msg'; $('otp-msg').textContent = '';
+    refresh();
+  }
+  function refresh() {
+    const full = code().length === 6;
+    $('verify').disabled = !full; $('verify').style.opacity = full ? 1 : .5;
+    boxes.forEach(b => b.classList.toggle('filled', !!b.value));
+  }
+  boxes.forEach((b, i) => {
+    b.addEventListener('input', () => {
+      b.value = b.value.replace(/\D/g, '').slice(-1);
+      $('otp').classList.remove('err'); $('otp-msg').textContent = '';
+      if (b.value && i < 5) boxes[i + 1].focus();
+      refresh();
+      if (code().length === 6) verify();
+    });
+    b.addEventListener('keydown', e => {
+      if (e.key === 'Backspace' && !b.value && i > 0) { boxes[i - 1].value = ''; boxes[i - 1].focus(); refresh(); }
+      if (e.key === 'ArrowLeft' && i > 0) boxes[i - 1].focus();
+      if (e.key === 'ArrowRight' && i < 5) boxes[i + 1].focus();
+      if (e.key === 'Enter') verify();
+    });
+    b.addEventListener('paste', e => {
+      const d = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6);
+      if (!d) return;
+      e.preventDefault();
+      boxes.forEach((x, j) => x.value = d[j] || '');
+      boxes[Math.min(d.length, 5)].focus();
+      refresh();
+      if (d.length === 6) verify();
+    });
+  });
+
+  function verify() {
+    if (code().length !== 6) return;
+    const m = $('otp-msg');
+    if (code() === '123456') {
+      $('otp').className = 'otp ok';
+      m.className = 'msg good'; m.innerHTML = window.icon('check', 'sm') + 'Mã đúng rồi!';
+      setTimeout(() => go('s-done'), 700);
+      return;
+    }
+    tries++;
+    const left = 5 - tries;
+    $('otp').className = 'otp'; void $('otp').offsetWidth; $('otp').className = 'otp err';
+    m.className = 'msg bad';
+    if (left <= 0) {
+      m.textContent = 'Nhập sai quá nhiều lần. Vui lòng gửi mã mới.';
+      boxes.forEach(b => b.disabled = true);
+      clearInterval(timer); $('resend').disabled = false; $('resend-t').textContent = 'Mã này đã bị khoá.';
+    } else {
+      m.textContent = `Mã chưa đúng. Còn ${left} lần thử.`;
+      boxes.forEach(b => b.value = ''); refresh(); boxes[0].focus();
+    }
+  }
+
+  function startTimer() {
+    clearInterval(timer);
+    let s = 45; $('resend').disabled = true;
+    const tick = () => {
+      $('resend-t').innerHTML = s > 0 ? `Chưa nhận được? Gửi lại sau <b>0:${String(s).padStart(2, '0')}</b>` : 'Chưa nhận được mã?';
+      if (s-- <= 0) { clearInterval(timer); $('resend').disabled = false; }
+    };
+    tick(); timer = setInterval(tick, 1000);
+  }
+  function resend() {
+    tries = 0; resetOtp(); startTimer(); boxes[0].focus();
+    const m = $('otp-msg'); m.className = 'msg good'; m.innerHTML = window.icon('mail', 'sm') + 'Đã gửi mã mới.';
+  }
+  go('s-start', true);
+</script>
+</body>
+</html>

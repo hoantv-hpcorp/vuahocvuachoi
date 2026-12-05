@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mockups-v2",
+      "runtimeExecutable": "C:\\Users\\hoant\\AppData\\Local\\Author Software\\nvm\\installs\\v24.22.2\\node.exe",
+      "runtimeArgs": ["C:\\Users\\hoant\\AppData\\Local\\Temp\\claude\\c2691af7c4fcf207\\113a951d-aa24-4e8e-a30c-124a3646bb8d\\scratchpad\\serve.js", "D:\\projects\\timo2\\design\\mockups-v2", "4610"],
+      "port": 4610
+    }
+  ]
+}

@@ -1,10 +1,10 @@
-import Link from "next/link";
+import { PendingLink } from "@/components/PendingLink";
 
 export function ChildChip() {
   return (
-    <Link href="/profiles" className="chip on">
+    <PendingLink href="/profiles" className="chip on">
       <span className="avatar-mini">N</span>
       Bé Na · Lớp 2
-    </Link>
+    </PendingLink>
   );
 }

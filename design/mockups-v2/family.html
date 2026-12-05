@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ai đang học? · Luyện đề cùng con</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  body { background: var(--leaf); min-height: 100vh; }
+  .who { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; color: #fff; text-align: center; position: relative; overflow: hidden; }
+  .who .blob.a { width: 420px; height: 420px; left: -160px; top: -140px; background: rgba(255,255,255,.06); }
+  .who .blob.b { width: 300px; height: 300px; right: -100px; bottom: -100px; background: rgba(255,194,61,.18); }
+  .brand-top { display: flex; align-items: center; gap: 10px; font-weight: 600; opacity: .9; }
+  .who h1 { font-size: 38px; letter-spacing: -.02em; margin-top: 28px; }
+  .who > p { opacity: .85; margin-top: 6px; }
+  .kids { display: flex; gap: 22px; margin-top: 36px; flex-wrap: wrap; justify-content: center; position: relative; }
+  .kid { width: 190px; padding: 22px 16px; border-radius: 26px; background: #fff; color: var(--ink); box-shadow: 0 6px 0 rgba(0,0,0,.12); transition: transform .15s; }
+  .kid:hover { transform: translateY(-4px) rotate(-1deg); }
+  .kid .face { width: 104px; height: 104px; margin: 0 auto 14px; border-radius: 34px; display: grid; place-items: center; font-size: 52px; }
+  .kid b { font-size: 19px; display: block; }
+  .kid span { font-size: 13px; color: var(--ink-3); }
+  .kid .st { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+  .kid.add { background: transparent; border: 2px dashed rgba(255,255,255,.5); color: #fff; box-shadow: none; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .kid.add .face { background: rgba(255,255,255,.12); }
+  .kid.add span { color: rgba(255,255,255,.8); }
+  .parent { margin-top: 40px; display: flex; gap: 10px; position: relative; }
+  .parent .btn { background: rgba(255,255,255,.14); color: #fff; }
+  .parent .btn:hover { background: rgba(255,255,255,.22); }
+  .note { max-width: 560px; text-align: left; }
+</style>
+</head>
+<body>
+<main class="who">
+  <span class="blob a"></span><span class="blob b"></span>
+  <div class="brand-top"><span class="brand-mark" style="background:#fff;color:var(--leaf)"><i data-i="leaf"></i></span>Luyện đề cùng con</div>
+  <h1>Hôm nay ai học nào?</h1>
+  <p>Chạm vào tên của con để bắt đầu</p>
+  <div class="kids">
+    <a class="kid" href="home.html"><div class="face" style="background:var(--sun-tint)">🦊</div><b>Na</b><span>Lớp 2</span><div class="st"><span class="pill pill-sun">🔥 5</span><span class="pill pill-leaf">★ 128</span></div></a>
+    <a class="kid" href="home.html"><div class="face" style="background:var(--sky-tint)">🐢</div><b>Bin</b><span>Lớp 4</span><div class="st"><span class="pill pill-gray">🔥 0</span><span class="pill pill-leaf">★ 42</span></div></a>
+    <a class="kid add" href="settings.html"><div class="face"><i data-i="plus" class="lg"></i></div><b>Thêm con</b><span>Cần mã PIN của bố mẹ</span></a>
+  </div>
+  <div class="parent"><a class="btn" href="pin.html"><i data-i="lock" class="sm"></i>Khu vực bố mẹ</a></div>
+  <div class="note">Mới: màn chọn người học kiểu "ai đang xem", có avatar con vật (roadmap Phase 3). Trẻ không thể sửa/xóa hồ sơ; thêm con và các trang của bố mẹ cần mã PIN.</div>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

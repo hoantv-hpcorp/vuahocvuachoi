@@ -28,7 +28,7 @@
 .word-speak { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; color: var(--primary-deep); font-weight: 700; }
 .word-speak:hover { text-decoration: underline; }
 .word-error { margin-top: 16px; color: var(--primary-deep); }
-@media (max-width: 420px) { .word-table th, .word-table td { padding: 8px; } .word-speak span { display: none; } }
+@media (max-width: 420px) { .word-table th, .word-table td { padding: 8px; } .word-speak-label { display: none; } }
 
 * {
   box-sizing: border-box;
@@ -107,6 +107,34 @@ a {
 }
 
 /* ---------- page loading ---------- */
+.navigation-control {
+  position: relative;
+}
+
+.navigation-feedback {
+  position: absolute;
+  inset-inline: 20%;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.navigation-feedback[data-pending]::after {
+  content: "";
+  display: block;
+  height: 3px;
+  border-radius: 99px;
+  background: currentColor;
+}
+
+.navigation-feedback-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .loading-overlay {
   position: absolute;
   inset: 0;

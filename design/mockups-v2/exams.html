@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề thi · Luyện đề cùng con</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .search { position: relative; flex: 1; min-width: 220px; max-width: 360px; }
+  .search .input { width: 100%; padding-left: 42px; }
+  .search svg { position: absolute; left: 14px; top: 14px; color: var(--ink-3); }
+  .group-h { display: flex; align-items: center; gap: 10px; margin: 28px 0 14px; }
+  .group-h h2 { font-size: 18px; }
+  .group-h .line { flex: 1; height: 1px; background: var(--line); }
+  .ex { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow); transition: transform .15s; overflow: hidden; }
+  .ex:hover { transform: translateY(-3px); }
+  .ex .cover { height: 92px; margin: -20px -20px 4px; display: flex; align-items: flex-end; padding: 14px 18px; position: relative; overflow: hidden; }
+  .ex .cover .no { font-family: var(--display); font-weight: 800; font-size: 46px; line-height: .8; color: rgba(255,255,255,.95); }
+  .ex .cover .src { position: absolute; top: 12px; right: 14px; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: rgba(255,255,255,.85); }
+  .ex .cover::after { content: ""; position: absolute; width: 120px; height: 120px; border-radius: 50%; right: -30px; bottom: -60px; background: rgba(255,255,255,.12); }
+  .c-leaf { background: var(--leaf); } .c-sky { background: var(--sky); } .c-plum { background: var(--plum); } .c-sun { background: #E8A20F; }
+  .ex h3 { font-size: 16px; font-weight: 600; }
+  .ex .meta { display: flex; gap: 12px; font-size: 12.5px; color: var(--ink-3); }
+  .ex .meta span { display: inline-flex; gap: 4px; align-items: center; }
+  .ex .foot { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+  .best { font-size: 13px; }
+  .best b { font-family: var(--display); font-size: 20px; color: var(--leaf-deep); }
+  .mini-stars { display: flex; gap: 2px; color: var(--sun); }
+  .mini-stars svg { fill: var(--sun); stroke: #D99A12; stroke-width: 1; }
+  .mini-stars svg.off { fill: var(--paper-2); stroke: var(--line-2); }
+  .locked { opacity: .65; }
+  .mode-card { display: flex; gap: 14px; padding: 18px; border-radius: 18px; border: 2px solid var(--line); text-align: left; width: 100%; }
+  .mode-card.on { border-color: var(--leaf); background: var(--leaf-tint); }
+  .mode-card .ico { width: 42px; height: 42px; border-radius: 13px; background: var(--card); display: grid; place-items: center; flex: none; }
+  .mode-card b { display: block; }
+  .mode-card span { font-size: 13px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside data-nav="child" data-active="exams"></aside>
+  <main class="main"><div class="wrap">
+    <div class="topbar"><div><h1>Đề thi</h1><div class="sub">12 đề cho lớp 2 · con đã làm 5 đề</div></div></div>
+
+    <div class="toolbar">
+      <div class="search"><i data-i="search" class="sm"></i><input class="input" placeholder="Tìm đề, ví dụ: Đề 4"></div>
+      <div class="chips">
+        <button class="chip on" data-pick="on">Tất cả nguồn</button>
+        <button class="chip" data-pick="on">TIMO</button>
+        <button class="chip" data-pick="on">FMO</button>
+        <button class="chip" data-pick="on">SASMO</button>
+      </div>
+      <span class="spacer"></span>
+      <div class="seg"><button class="on" data-pick="on">Chưa làm</button><button data-pick="on">Đã làm</button><button data-pick="on">Tất cả</button></div>
+    </div>
+    <div class="note">Mới: tìm kiếm, lọc theo nguồn đề (TIMO, FMO… theo roadmap) và trạng thái; mỗi đề hiện điểm cao nhất + sao. Chọn chế độ Luyện tập / Thi thử trước khi bắt đầu.</div>
+
+    <div class="group-h"><h2>Vòng Loại</h2><span class="pill pill-gray">6 đề</span><span class="line"></span></div>
+    <div class="grid g3">
+      <a class="ex" data-open="start">
+        <div class="cover c-leaf"><span class="no">04</span><span class="src">TIMO · 2025</span></div>
+        <h3>TIMO Lớp 2 · Vòng Loại · Đề 4</h3>
+        <div class="meta"><span><i data-i="book" class="sm"></i>25 câu</span><span><i data-i="timer" class="sm"></i>90 phút</span></div>
+        <div class="foot"><span class="pill pill-leaf">Mới</span><span class="spacer"></span><span class="btn btn-sm btn-primary">Bắt đầu</span></div>
+      </a>
+      <a class="ex" href="practice.html">
+        <div class="cover c-sky"><span class="no">03</span><span class="src">TIMO · 2025</span></div>
+        <h3>TIMO Lớp 2 · Vòng Loại · Đề 3</h3>
+        <div class="meta"><span><i data-i="book" class="sm"></i>25 câu</span><span><i data-i="timer" class="sm"></i>90 phút</span></div>
+        <div class="bar sky" style="height:8px"><i style="width:36%"></i></div>
+        <div class="foot"><span class="pill pill-sky">Đang làm · 9/25</span><span class="spacer"></span><span class="btn btn-sm btn-line">Làm tiếp</span></div>
+      </a>
+      <a class="ex" data-open="start">
+        <div class="cover c-plum"><span class="no">02</span><span class="src">TIMO · 2024</span></div>
+        <h3>TIMO Lớp 2 · Vòng Loại · Đề 2</h3>
+        <div class="meta"><span><i data-i="book" class="sm"></i>25 câu</span><span><i data-i="timer" class="sm"></i>90 phút</span></div>
+        <div class="foot"><div class="best">Cao nhất <b>70</b></div><div class="mini-stars"><svg class="i sm"><use href="#i-star"/></svg><svg class="i sm"><use href="#i-star"/></svg><svg class="i sm off"><use href="#i-star"/></svg></div><span class="spacer"></span><span class="btn btn-sm btn-soft">Làm lại</span></div>
+      </a>
+      <a class="ex" data-open="start">
+        <div class="cover c-sun"><span class="no">01</span><span class="src">TIMO · 2024</span></div>
+        <h3>TIMO Lớp 2 · Vòng Loại · Đề 1</h3>
+        <div class="meta"><span><i data-i="book" class="sm"></i>25 câu</span><span><i data-i="retry" class="sm"></i>Đã làm 2 lần</span></div>
+        <div class="foot"><div class="best">Cao nhất <b>84</b></div><div class="mini-stars"><svg class="i sm"><use href="#i-star"/></svg><svg class="i sm"><use href="#i-star"/></svg><svg class="i sm"><use href="#i-star"/></svg></div><span class="spacer"></span><span class="btn btn-sm btn-soft">Làm lại</span></div>
+      </a>
+    </div>
+
+    <div class="group-h"><h2>Vòng Quốc Gia</h2><span class="pill pill-gray">6 đề</span><span class="line"></span></div>
+    <div class="grid g3">
+      <a class="ex" data-open="start">
+        <div class="cover c-leaf"><span class="no">01</span><span class="src">TIMO · 2025</span></div>
+        <h3>TIMO Lớp 2 · Quốc Gia · Đề 1</h3>
+        <div class="meta"><span><i data-i="book" class="sm"></i>25 câu</span><span><i data-i="target" class="sm"></i>Nâng cao</span></div>
+        <div class="foot"><span class="pill pill-gray">Chưa làm</span><span class="spacer"></span><span class="btn btn-sm btn-primary">Bắt đầu</span></div>
+      </a>
+      <a class="ex locked">
+        <div class="cover c-sky"><span class="no">02</span><span class="src">TIMO · 2025</span></div>
+        <h3>TIMO Lớp 2 · Quốc Gia · Đề 2</h3>
+        <div class="meta"><span><i data-i="lock" class="sm"></i>Bố mẹ chưa mở đề này</span></div>
+        <div class="foot"><span class="pill pill-gray">Đang khóa</span></div>
+      </a>
+    </div>
+    <div class="note">Mới: bố mẹ có thể <b>giao đề</b> hoặc khóa đề (ví dụ để dành đề Quốc Gia cho buổi thi thử cuối tuần).</div>
+  </div></main>
+</div>
+
+<div class="scrim" id="start"><div class="modal">
+  <h2>TIMO Lớp 2 · Vòng Loại · Đề 4</h2>
+  <p>Con muốn làm theo cách nào?</p>
+  <div class="stack" style="margin-top:16px">
+    <button class="mode-card on" data-pick="on"><span class="ico" style="color:var(--leaf-deep)"><i data-i="bulb"></i></span><div><b>Luyện tập</b><span>Có gợi ý, biết đúng/sai ngay sau mỗi câu.</span></div></button>
+    <button class="mode-card" data-pick="on"><span class="ico" style="color:var(--sky-deep)"><i data-i="timer"></i></span><div><b>Thi thử</b><span>Đếm ngược 90 phút như thi thật, xem kết quả cuối bài.</span></div></button>
+  </div>
+  <div class="modal-actions"><button class="btn btn-line" data-close>Để sau</button><a class="btn btn-primary" href="practice.html">Bắt đầu</a></div>
+</div></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
