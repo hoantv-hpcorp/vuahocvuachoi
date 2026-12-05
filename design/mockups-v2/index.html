@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI v2 "Vườn học" · Luyện đề cùng con</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .doc { max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; }
+  .head { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: end; }
+  .head h1 { font-size: 40px; letter-spacing: -.03em; line-height: 1.1; margin-top: 14px; }
+  .head p { color: var(--ink-2); margin-top: 12px; font-size: 16px; max-width: 600px; }
+  .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .sw { border-radius: 14px; height: 74px; padding: 8px; display: flex; align-items: flex-end; font-size: 11px; font-weight: 600; }
+  .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; }
+  .pr { padding: 18px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); }
+  .pr b { display: block; margin: 8px 0 4px; }
+  .pr span { font-size: 13px; color: var(--ink-2); }
+  .pr .ico { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; }
+  .sec { display: flex; align-items: center; gap: 12px; margin: 44px 0 16px; }
+  .sec h2 { font-size: 22px; letter-spacing: -.01em; }
+  .sec .line { flex: 1; height: 1px; background: var(--line); }
+  .pages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pages > *, .principles > *, .head > * { min-width: 0; }
+  .head .row { flex-wrap: wrap; }
+  .pg { display: flex; flex-direction: column; border-radius: 22px; background: var(--card); box-shadow: var(--shadow); overflow: hidden; transition: transform .15s; }
+  .pg:hover { transform: translateY(-3px); }
+  .pg .thumb { height: 150px; overflow: hidden; position: relative; background: var(--paper-2); border-bottom: 1px solid var(--line); }
+  .pg .thumb iframe { width: 1280px; height: 940px; border: 0; transform: scale(.28); transform-origin: 0 0; pointer-events: none; }
+  .pg .body { padding: 16px 18px 18px; }
+  .pg h3 { font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .pg p { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+  .pg .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  table.feat { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--card); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+  table.feat th, table.feat td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.feat th { font-size: 12px; color: var(--ink-3); font-weight: 600; background: var(--paper); }
+  table.feat tr:last-child td { border: 0; }
+  @media (max-width: 900px) { .head { grid-template-columns: 1fr; } .principles { grid-template-columns: repeat(2, 1fr); } .pages { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .pages, .principles { grid-template-columns: 1fr; } .head h1 { font-size: 30px; } }
+</style>
+</head>
+<body>
+<main class="doc">
+  <div class="head">
+    <div>
+      <span class="pill pill-leaf"><i data-i="leaf" class="sm"></i>UI v2 · Bản thiết kế đề xuất</span>
+      <h1>"Vườn học": giao diện mới cho Luyện đề cùng con</h1>
+      <p>Một giao diện bình tĩnh, sáng sủa cho máy tính bảng. Con có góc học riêng với mục tiêu nhỏ mỗi ngày; bố mẹ có góc theo dõi riêng, sau mã PIN. Ghi chú vàng <span class="note" style="display:inline;padding:2px 8px;margin:0">✎</span> trên từng trang giải thích phần nào là tính năng mới.</p>
+      <div class="row" style="margin-top:18px"><a class="btn btn-primary" href="family.html">Bắt đầu xem từ đầu<i data-i="right" class="sm"></i></a><button class="btn btn-line" onclick="document.body.classList.toggle('hide-notes')">Ẩn/hiện ghi chú</button></div>
+    </div>
+    <div>
+      <div class="swatches">
+        <div class="sw" style="background:var(--leaf);color:#fff">Leaf</div>
+        <div class="sw" style="background:var(--sun)">Sun</div>
+        <div class="sw" style="background:var(--sky);color:#fff">Sky</div>
+        <div class="sw" style="background:var(--berry);color:#fff">Berry</div>
+        <div class="sw" style="background:var(--plum);color:#fff">Plum · AI</div>
+      </div>
+      <div class="row small muted" style="margin-top:12px;justify-content:space-between"><span><b style="font-family:var(--font)">Lexend</b> · dễ đọc cho trẻ, có tiếng Việt</span><span class="num" style="font-size:22px">Baloo 2 · 123</span></div>
+    </div>
+  </div>
+
+  <div class="principles">
+    <div class="pr"><div class="ico" style="background:var(--leaf-tint);color:var(--leaf-deep)"><i data-i="leaf"></i></div><b>Không áp lực</b><span>Không có chữ "sai" phía con: dùng "cùng xem lại". Màu berry dịu thay cho đỏ.</span></div>
+    <div class="pr"><div class="ico" style="background:var(--sky-tint);color:var(--sky-deep)"><i data-i="target"></i></div><b>Một việc mỗi màn hình</b><span>Một câu hỏi, chữ lớn 21px, nút chạm cao ≥ 46px.</span></div>
+    <div class="pr"><div class="ico" style="background:var(--sun-tint);color:var(--sun-deep)"><i data-i="star"></i></div><b>Thưởng cho sự đều đặn</b><span>Sao, hoa, huy hiệu dựa trên tiến bộ của chính con, không xếp hạng.</span></div>
+    <div class="pr"><div class="ico" style="background:var(--plum-tint);color:var(--plum-deep)"><i data-i="sparkle"></i></div><b>AI luôn màu tím</b><span>Mọi nội dung do AI tạo có cùng màu và nhãn để dễ nhận biết, có nút 👍/👎.</span></div>
+  </div>
+
+  <div class="sec"><h2>Góc của con</h2><span class="line"></span></div>
+  <div class="pages">
+    <a class="pg" href="family.html"><div class="thumb"><iframe src="family.html" loading="lazy" tabindex="-1"></iframe></div><div class="body"><h3>Ai đang học?</h3><p>Chọn người học bằng avatar, thay cho trang hồ sơ hiện tại.</p><div class="tags"><span class="new-tag">Mới</span><span class="pill pill-gray">Avatar</span></div></div></a>
+    <a class="pg" href="home.html"><div class="thumb"><iframe src="home.html" loading="lazy" tabindex="-1"></iframe></div><div class="body"><h3>Trang chủ của con</h3><p>Mục tiêu hôm nay, làm tiếp đề dở, chuỗi ngày học, gợi ý, lời nhắn của bố mẹ.</p><div class="tags"><span class="new-tag">Mới</span></div></div></a>
+    <a class="pg" href="exams.html"><div class="thumb"><iframe src="exams.html" loading="lazy" tabindex="-1"></iframe></div><div class="body"><h3>Đề thi</h3><p>Tìm kiếm, lọc theo nguồn đề, điểm cao nhất, chọn Luyện tập / Thi thử.</p><div class="tags"><span class="pill pill-leaf">Làm lại</span><span class="new-tag">Chế độ</span></div></div></a>
+    <a class="pg" href="practice.html"><div class="thumb"><iframe src="practice.html" loading="lazy" tabindex="-1"></iframe></div><div class="body"><h3>Làm bài</h3><p>Một câu mỗi màn, bảng câu hỏi, cờ xem lại, đọc đề, dịch VI, gợi ý từng bước, tạm dừng.</p><div class="tags"><span class="pill pill-leaf">Làm lại</span><span class="new-tag">4 tính năng mới</span></div></div></a>
+    <a class="pg" href="result.html"><div class="thumb"><iframe src="result.html" loading="lazy" tabindex="-1"></iframe></div><div class="body"><h3>Kết quả</h3><p>Ăn mừng, sao, huy hiệu; chỉ nói điều tích cực.</p><div class="tags"><span class="new-tag">Mới</span></div></div></a>
+    <a class="pg" href="retry.html"><div class="thumb"><iframe src="retry.html" loading="lazy" tabindex="-1"></iframe></div><div class="body"><h3>Ôn câu sai</h3><p>Bài ngắn từ câu đã sai, phản hồi ngay, lặp lại ngắt quãng.</p><div class="tags"><span class="new-tag">Mới</span></div></div></a>
+    <a class="pg" href="words.html"><div class="thumb"><iframe src="words.html" loading="lazy" tabindex="-1"></iframe></div><div class="body"><h3>Từ vựng toán</h3><p>Mở rộng trang Ngày & tháng thành bộ thẻ lật theo chủ đề.</p><div class="tags"><span class="pill pill-leaf">Mở rộng</span></div></div></a>
+    <a class="pg" href="garden.html"><div class="thumb"><iframe src="garden.html" loading="lazy" tabindex="-1"></iframe></div><div class="body"><h3>Vườn sao</h3><p>Vườn hoa lớn dần theo ngày học, cùng bộ huy hiệu.</p><div class="tags"><span class="new-tag">Mới</span></div></div></a>
+  </div>
+
+  <div class="sec"><h2>Góc của bố mẹ</h2><span class="line"></span></div>
+  <div class="pages">
+    <a class="pg" href="login.html"><div class="thumb"><iframe src="login.html" loading="lazy" tabindex="-1"></iframe></div><div class="body"><h3>Đăng nhập</h3><p>Google hoặc email + mã 6 số, không mật khẩu; đăng nhập và đăng ký chung một luồng.</p><div class="tags"><span class="new-tag">Mới</span><span class="pill pill-gray">Mã OTP</span></div></div></a>
+    <a class="pg" href="pin.html"><div class="thumb"><iframe src="pin.html" loading="lazy" tabindex="-1"></iframe></div><div class="body"><h3>Mã PIN</h3><p>Tách chế độ con / bố mẹ trên cùng thiết bị.</p><div class="tags"><span class="new-tag">Mới</span></div></div></a>
+    <a class="pg" href="parent-dashboard.html"><div class="thumb"><iframe src="parent-dashboard.html" loading="lazy" tabindex="-1"></iframe></div><div class="body"><h3>Tổng quan</h3><p>Xu hướng điểm, chủ đề mạnh/yếu, lịch học, gợi ý AI, chuyển giữa các con.</p><div class="tags"><span class="new-tag">Mới</span></div></div></a>
+    <a class="pg" href="review.html"><div class="thumb"><iframe src="review.html" loading="lazy" tabindex="-1"></iframe></div><div class="body"><h3>Xem lại bài</h3><p>Bộ lọc câu, thời gian mỗi câu, sửa điểm, AI 👍/👎, đáp án được chấp nhận, lời nhắn.</p><div class="tags"><span class="pill pill-leaf">Làm lại</span><span class="new-tag">Mới</span></div></div></a>
+    <a class="pg" href="history.html"><div class="thumb"><iframe src="history.html" loading="lazy" tabindex="-1"></iframe></div><div class="body"><h3>Lịch sử</h3><p>Theo tháng, so sánh 2 lần làm cùng đề, chia sẻ.</p><div class="tags"><span class="pill pill-leaf">Làm lại</span></div></div></a>
+    <a class="pg" href="settings.html"><div class="thumb"><iframe src="settings.html" loading="lazy" tabindex="-1"></iframe></div><div class="body"><h3>Gia đình & cài đặt</h3><p>Hồ sơ con, chia sẻ chỉ-xem, email tuần, mục tiêu, ngôn ngữ AI, dữ liệu.</p><div class="tags"><span class="pill pill-leaf">Gom lại</span><span class="new-tag">Mới</span></div></div></a>
+  </div>
+
+  <div class="sec"><h2>Từ hiện tại đến v2</h2><span class="line"></span></div>
+  <table class="feat">
+    <tr><th>Hiện có trong /web</th><th>Trong v2</th></tr>
+    <tr><td>Trang hồ sơ: danh sách con, thêm/sửa/xoá</td><td>"Ai đang học?" cho con + quản lý hồ sơ trong Cài đặt (sau PIN)</td></tr>
+    <tr><td>Danh sách đề theo lớp, nhóm theo vòng</td><td>Thêm tìm kiếm, lọc nguồn đề/trạng thái, điểm cao nhất, chế độ Luyện tập / Thi thử, giao/khoá đề</td></tr>
+    <tr><td>Làm bài theo phần, đồng hồ đếm lên, tự lưu, hỏi bật gợi ý</td><td>Một câu mỗi màn, bảng câu hỏi + cờ, tạm dừng, đọc đề, dịch VI, gợi ý từng bước</td></tr>
+    <tr><td>Xem lại: đánh dấu đúng/sai, Giải thích đề, Cách giải, nghe AI đọc</td><td>Giữ nguyên + bộ lọc, thời gian mỗi câu, 👍/👎 AI, lưu đáp án chấp nhận, cho con làm lại, lời nhắn, tổng theo chủ đề</td></tr>
+    <tr><td>Lịch sử theo ngày, xoá lịch sử</td><td>Nhóm theo tháng, so sánh lần làm, chia sẻ; xoá chuyển sang Cài đặt</td></tr>
+    <tr><td>Ngày và tháng bằng tiếng Anh</td><td>Bộ thẻ từ vựng toán theo chủ đề</td></tr>
+    <tr><td>(chưa có)</td><td>Trang chủ con, kết quả ăn mừng, Ôn câu sai, Vườn sao & huy hiệu, Tổng quan bố mẹ, mã PIN, email tuần</td></tr>
+  </table>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

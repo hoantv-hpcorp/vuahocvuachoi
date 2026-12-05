@@ -1,0 +1,10 @@
+- banner [ref=e2]:
+  - generic [ref=e3]:
+    - text: TIMO Lớp 2 · Vòng Loại · Đề 3
+    - generic [ref=e4]: Phần 2 · Đếm hình
+  - generic [ref=e5]: Đã lưu
+  - timer [ref=e7]:
+    - text: 12:40
+    - button "Tạm dừng" [ref=e8] [cursor=pointer]
+  - link "Thoát" [ref=e9] [cursor=pointer]:
+    - /url: home.html

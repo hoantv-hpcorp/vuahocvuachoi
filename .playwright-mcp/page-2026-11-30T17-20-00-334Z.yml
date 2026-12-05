@@ -1,0 +1,917 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - link "Invio — trang chủ" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e6]: invio
+        - generic [ref=e12]:
+          - button "Chuyển sang chế độ tối" [ref=e13]
+          - link "Tạo thiệp miễn phí" [ref=e20] [cursor=pointer]:
+            - /url: /dang-ky
+            - text: Tạo thiệp
+            - generic [ref=e21]: miễn phí
+          - button "Mở menu" [ref=e22]
+    - main [ref=e25]:
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - generic [ref=e32]: "41"
+          - text: mẫu thiết kế sẵn
+        - heading "Thiệp cưới online xinh xắn, gửi trao trong phút chốc" [level=1] [ref=e33]:
+          - generic [ref=e34]: Thiệp
+          - generic [ref=e36]: cưới
+          - generic [ref=e38]: online
+          - emphasis [ref=e40]:
+            - generic [ref=e41]: xinh
+            - generic [ref=e43]: xắn,
+            - generic [ref=e45]: gửi
+            - generic [ref=e47]: trao
+            - generic [ref=e49]: trong
+            - generic [ref=e51]: phút
+            - generic [ref=e53]: chốc
+        - paragraph [ref=e55]: Chọn mẫu, điền thông tin, gửi link qua Zalo hay Facebook. Có sẵn nhạc nền, bản đồ, xác nhận tham dự, sổ lời chúc và QR mừng cưới — không cần biết thiết kế hay code.
+        - generic [ref=e56]:
+          - link "Tạo thiệp cưới ngay" [ref=e57] [cursor=pointer]:
+            - /url: /dang-ky
+          - link "Xem mẫu thiệp" [ref=e61] [cursor=pointer]:
+            - /url: /mau
+        - generic [ref=e64]:
+          - generic [ref=e67]:
+            - generic [ref=e68]: 59+
+            - text: cặp đôi đã gửi thiệp
+          - generic [ref=e69]: Bắt đầu miễn phí
+          - generic [ref=e72]: Không cần cài app
+        - link "Cuộn xuống xem mẫu thiệp" [ref=e75] [cursor=pointer]:
+          - /url: "#templates"
+      - generic [ref=e79]:
+        - generic [ref=e80]:
+          - generic [ref=e81]:
+            - generic [ref=e82]: Mẫu mới nhất
+            - heading "Mẫu thiệp được chọn nhiều nhất" [level=2] [ref=e83]
+            - link "Xem tất cả 41 mẫu" [ref=e84] [cursor=pointer]:
+              - /url: /mau
+              - text: Xem tất cả
+              - generic [ref=e85]: "41"
+              - text: mẫu
+          - generic [ref=e88]:
+            - button "Xem mẫu trước" [ref=e89]
+            - button "Xem mẫu tiếp" [ref=e92]
+        - list "Mẫu thiệp nổi bật" [ref=e95]:
+          - listitem [ref=e96] [cursor=pointer]:
+            - img "Mẫu thiệp Mộc Thư" [ref=e106]
+            - generic [ref=e107]:
+              - generic [ref=e108]:
+                - generic [ref=e109]: "1"
+                - generic [ref=e110]: Hiện đại
+              - generic [ref=e111]: Mộc Thư
+              - generic "199 lượt xem" [ref=e113]
+          - listitem [ref=e117] [cursor=pointer]:
+            - img "Mẫu thiệp Hồng Phấn" [ref=e127]
+            - generic [ref=e128]:
+              - generic [ref=e129]:
+                - generic [ref=e130]: "2"
+                - generic [ref=e131]: Hoa lá
+              - generic [ref=e132]: Hồng Phấn
+              - generic "383 lượt xem" [ref=e134]
+          - listitem [ref=e138] [cursor=pointer]:
+            - img "Mẫu thiệp Hoài Niệm" [ref=e148]
+            - generic [ref=e149]:
+              - generic [ref=e150]:
+                - generic [ref=e151]: "3"
+                - generic [ref=e152]: Hiện đại
+              - generic [ref=e153]: Hoài Niệm
+              - generic "122 lượt xem" [ref=e155]
+          - listitem [ref=e159] [cursor=pointer]:
+            - img "Mẫu thiệp Sen Hạc" [ref=e169]
+            - generic [ref=e170]:
+              - generic [ref=e171]:
+                - generic [ref=e172]: "4"
+                - generic [ref=e173]: Truyền thống
+              - generic [ref=e174]: Sen Hạc
+              - generic "320 lượt xem" [ref=e176]
+          - listitem [ref=e180] [cursor=pointer]:
+            - img "Mẫu thiệp Hương Cảng Hỷ Sự" [ref=e190]
+            - generic [ref=e191]:
+              - generic [ref=e192]:
+                - generic [ref=e193]: "5"
+                - generic [ref=e194]: Truyền thống
+              - generic [ref=e195]: Hương Cảng Hỷ Sự
+              - generic "91 lượt xem" [ref=e197]
+          - listitem [ref=e201] [cursor=pointer]:
+            - img "Mẫu thiệp Nhung Đỏ" [ref=e211]
+            - generic [ref=e212]:
+              - generic [ref=e213]:
+                - generic [ref=e214]: "6"
+                - generic [ref=e215]: Hoa lá
+              - generic [ref=e216]: Nhung Đỏ
+              - generic "115 lượt xem" [ref=e218]
+          - listitem [ref=e222] [cursor=pointer]:
+            - img "Mẫu thiệp Vang Đỏ" [ref=e232]
+            - generic [ref=e233]:
+              - generic [ref=e234]:
+                - generic [ref=e235]: "7"
+                - generic [ref=e236]: Hoa lá
+              - generic [ref=e237]: Vang Đỏ
+              - generic "24 lượt xem" [ref=e239]
+          - listitem [ref=e243] [cursor=pointer]:
+            - img "Mẫu thiệp Nhung Hỷ" [ref=e253]
+            - generic [ref=e254]:
+              - generic [ref=e255]:
+                - generic [ref=e256]: "8"
+                - generic [ref=e257]: Truyền thống
+              - generic [ref=e258]: Nhung Hỷ
+              - generic "115 lượt xem" [ref=e260]
+          - listitem [ref=e264] [cursor=pointer]:
+            - img "Mẫu thiệp Hỷ Sự Vintage" [ref=e274]
+            - generic [ref=e275]:
+              - generic [ref=e276]:
+                - generic [ref=e277]: "9"
+                - generic [ref=e278]: Hoa lá
+              - generic [ref=e279]: Hỷ Sự Vintage
+              - generic "37 lượt xem" [ref=e281]
+          - listitem [ref=e285] [cursor=pointer]:
+            - img "Mẫu thiệp Tạp Chí" [ref=e295]
+            - generic [ref=e296]:
+              - generic [ref=e297]:
+                - generic [ref=e298]: "10"
+                - generic [ref=e299]: Hiện đại
+              - generic [ref=e300]: Tạp Chí
+              - generic "48 lượt xem" [ref=e302]
+          - listitem [ref=e306] [cursor=pointer]:
+            - img "Mẫu thiệp Tinh Khôi" [ref=e316]
+            - generic [ref=e317]:
+              - generic [ref=e318]:
+                - generic [ref=e319]: "11"
+                - generic [ref=e320]: Hoa lá
+              - generic [ref=e321]: Tinh Khôi
+              - generic [ref=e322]: ✦ Vén khăn voan
+              - generic "29 lượt xem" [ref=e324]
+          - listitem [ref=e328] [cursor=pointer]:
+            - img "Mẫu thiệp Đồng Cỏ" [ref=e338]
+            - generic [ref=e339]:
+              - generic [ref=e340]:
+                - generic [ref=e341]: "12"
+                - generic [ref=e342]: Hiện đại
+              - generic [ref=e343]: Đồng Cỏ
+              - generic "47 lượt xem" [ref=e345]
+          - listitem [ref=e349] [cursor=pointer]:
+            - generic [ref=e358]:
+              - generic [ref=e359]: "+29"
+              - generic [ref=e360]: mẫu khác
+              - generic [ref=e361]: Khám phá thư viện
+            - generic [ref=e364]:
+              - generic [ref=e365]: Thư viện
+              - generic [ref=e366]: Xem tất cả
+      - generic [ref=e367]:
+        - generic [ref=e368]:
+          - generic [ref=e369]: Thiệp thật, cảm xúc thật
+          - heading "Mỗi tấm thiệp kể một câu chuyện riêng" [level=2] [ref=e372]: Mỗi tấm thiệpkể một câu chuyện riêng
+          - paragraph [ref=e373]: Ảnh cưới của hai bạn là nhân vật chính. Invio chỉ dựng khung, đặt nhạc và gửi đi.
+        - list "Thiệp mẫu" [ref=e375]:
+          - listitem [ref=e376]:
+            - link "Mẫu thiệp Hương Cảng Hỷ Sự" [ref=e377] [cursor=pointer]:
+              - /url: /mau/huong-cang
+              - img "Mẫu thiệp Hương Cảng Hỷ Sự" [ref=e379]
+              - generic: Hương Cảng Hỷ Sự
+          - listitem [ref=e380]:
+            - link "Mẫu thiệp Hoài Niệm" [ref=e381] [cursor=pointer]:
+              - /url: /mau/hoai-niem
+              - img "Mẫu thiệp Hoài Niệm" [ref=e383]
+              - generic: Hoài Niệm
+          - listitem [ref=e384]:
+            - link "Mẫu thiệp Mộc Thư" [ref=e385] [cursor=pointer]:
+              - /url: /mau/moc-thu
+              - img "Mẫu thiệp Mộc Thư" [ref=e387]
+              - generic: Mộc Thư
+          - listitem [ref=e388]:
+            - link "Mẫu thiệp Hỷ Sự Vintage" [ref=e389] [cursor=pointer]:
+              - /url: /mau/hy-su-vintage
+              - img "Mẫu thiệp Hỷ Sự Vintage" [ref=e391]
+              - generic: Hỷ Sự Vintage
+          - listitem [ref=e392]:
+            - link "Mẫu thiệp Vintage 1 · Hỷ Sự Xưa" [ref=e393] [cursor=pointer]:
+              - /url: /mau/vintage-1
+              - img "Mẫu thiệp Vintage 1 · Hỷ Sự Xưa" [ref=e395]
+              - generic: Vintage 1 · Hỷ Sự Xưa
+          - listitem [ref=e396]:
+            - link "Mẫu thiệp Đỏ Son" [ref=e397] [cursor=pointer]:
+              - /url: /mau/do-son
+              - img "Mẫu thiệp Đỏ Son" [ref=e399]
+              - generic: Đỏ Son
+          - listitem [ref=e400]:
+            - link "Mẫu thiệp Kem Sữa" [ref=e401] [cursor=pointer]:
+              - /url: /mau/kem-sua
+              - img "Mẫu thiệp Kem Sữa" [ref=e403]
+              - generic: Kem Sữa
+          - listitem [ref=e404]:
+            - link "Mẫu thiệp Lục Bảo" [ref=e405] [cursor=pointer]:
+              - /url: /mau/luc-bao
+              - img "Mẫu thiệp Lục Bảo" [ref=e407]
+              - generic: Lục Bảo
+          - listitem [ref=e408]:
+            - link "Mẫu thiệp Biển Hẹn" [ref=e409] [cursor=pointer]:
+              - /url: /mau/bien-hen
+              - img "Mẫu thiệp Biển Hẹn" [ref=e411]
+              - generic: Biển Hẹn
+          - listitem [ref=e412]:
+            - link "Mẫu thiệp Thước Phim" [ref=e413] [cursor=pointer]:
+              - /url: /mau/thuoc-phim
+              - img "Mẫu thiệp Thước Phim" [ref=e415]
+              - generic: Thước Phim
+          - listitem [ref=e416]:
+            - link "Mẫu thiệp Ngọc Trai" [ref=e417] [cursor=pointer]:
+              - /url: /mau/ngoc-trai
+              - img "Mẫu thiệp Ngọc Trai" [ref=e419]
+              - generic: Ngọc Trai
+          - listitem [ref=e420]:
+            - link "Mẫu thiệp Song Hỷ Kim" [ref=e421] [cursor=pointer]:
+              - /url: /mau/song-hy-kim
+              - img "Mẫu thiệp Song Hỷ Kim" [ref=e423]
+              - generic: Song Hỷ Kim
+          - listitem [ref=e424]:
+            - link "Mẫu thiệp Kẹo Ngọt" [ref=e425] [cursor=pointer]:
+              - /url: /mau/keo-ngot
+              - img "Mẫu thiệp Kẹo Ngọt" [ref=e427]
+              - generic: Kẹo Ngọt
+          - listitem [ref=e428]:
+            - link "Mẫu thiệp Hoàng Gia" [ref=e429] [cursor=pointer]:
+              - /url: /mau/hoang-gia
+              - img "Mẫu thiệp Hoàng Gia" [ref=e431]
+              - generic: Hoàng Gia
+          - listitem [ref=e432]:
+            - link "Mẫu thiệp Sao Băng" [ref=e433] [cursor=pointer]:
+              - /url: /mau/sao-bang
+              - img "Mẫu thiệp Sao Băng" [ref=e435]
+              - generic: Sao Băng
+          - listitem [ref=e436]:
+            - link "Mẫu thiệp Thiên Hà" [ref=e437] [cursor=pointer]:
+              - /url: /mau/thien-ha
+              - img "Mẫu thiệp Thiên Hà" [ref=e439]
+              - generic: Thiên Hà
+          - listitem [ref=e440]:
+            - link "Mẫu thiệp Tạp Chí" [ref=e441] [cursor=pointer]:
+              - /url: /mau/tap-chi
+              - img "Mẫu thiệp Tạp Chí" [ref=e443]
+              - generic: Tạp Chí
+          - listitem [ref=e444]:
+            - link "Mẫu thiệp Tạp Chí 2" [ref=e445] [cursor=pointer]:
+              - /url: /mau/tap-chi-2
+              - img "Mẫu thiệp Tạp Chí 2" [ref=e447]
+              - generic: Tạp Chí 2
+          - listitem [ref=e448]:
+            - link "Mẫu thiệp Đồng Cỏ" [ref=e449] [cursor=pointer]:
+              - /url: /mau/dong-co
+              - img "Mẫu thiệp Đồng Cỏ" [ref=e451]
+              - generic: Đồng Cỏ
+          - listitem [ref=e452]:
+            - link "Mẫu thiệp Nhung Đỏ" [ref=e453] [cursor=pointer]:
+              - /url: /mau/nhung-do
+              - img "Mẫu thiệp Nhung Đỏ" [ref=e455]
+              - generic: Nhung Đỏ
+          - listitem [ref=e456]:
+            - link "Mẫu thiệp Nhung Hỷ" [ref=e457] [cursor=pointer]:
+              - /url: /mau/nhung-hy
+              - img "Mẫu thiệp Nhung Hỷ" [ref=e459]
+              - generic: Nhung Hỷ
+          - listitem [ref=e460]:
+            - link "Mẫu thiệp Ô Liu" [ref=e461] [cursor=pointer]:
+              - /url: /mau/o-liu
+              - img "Mẫu thiệp Ô Liu" [ref=e463]
+              - generic: Ô Liu
+          - listitem [ref=e464]:
+            - link "Mẫu thiệp Hồng Phấn" [ref=e465] [cursor=pointer]:
+              - /url: /mau/hong-phan
+              - img "Mẫu thiệp Hồng Phấn" [ref=e467]
+              - generic: Hồng Phấn
+          - listitem [ref=e468]:
+            - link "Mẫu thiệp Sen Hạc" [ref=e469] [cursor=pointer]:
+              - /url: /mau/sen-hac
+              - img "Mẫu thiệp Sen Hạc" [ref=e471]
+              - generic: Sen Hạc
+          - listitem [ref=e472]:
+            - link "Mẫu thiệp Vang Đỏ" [ref=e473] [cursor=pointer]:
+              - /url: /mau/vang-do
+              - img "Mẫu thiệp Vang Đỏ" [ref=e475]
+              - generic: Vang Đỏ
+          - listitem [ref=e476]:
+            - link "Mẫu thiệp Kỷ Vật" [ref=e477] [cursor=pointer]:
+              - /url: /mau/ky-vat
+              - img "Mẫu thiệp Kỷ Vật" [ref=e479]
+              - generic: Kỷ Vật
+          - listitem [ref=e480]:
+            - link "Mẫu thiệp Tinh Khôi" [ref=e481] [cursor=pointer]:
+              - /url: /mau/tinh-khoi
+              - img "Mẫu thiệp Tinh Khôi" [ref=e483]
+              - generic: Tinh Khôi
+          - listitem [ref=e484]:
+            - link "Mẫu thiệp Hỷ Đỏ" [ref=e485] [cursor=pointer]:
+              - /url: /mau/hy-do
+              - img "Mẫu thiệp Hỷ Đỏ" [ref=e487]
+              - generic: Hỷ Đỏ
+          - listitem [ref=e488]:
+            - link "Mẫu thiệp Sen Hồng" [ref=e489] [cursor=pointer]:
+              - /url: /mau/sen-hong
+              - img "Mẫu thiệp Sen Hồng" [ref=e491]
+              - generic: Sen Hồng
+          - listitem [ref=e492]:
+            - link "Mẫu thiệp Tối Giản" [ref=e493] [cursor=pointer]:
+              - /url: /mau/toi-gian
+              - img "Mẫu thiệp Tối Giản" [ref=e495]
+              - generic: Tối Giản
+          - listitem [ref=e496]:
+            - link "Mẫu thiệp Vườn Xuân" [ref=e497] [cursor=pointer]:
+              - /url: /mau/vuon-xuan
+              - img "Mẫu thiệp Vườn Xuân" [ref=e499]
+              - generic: Vườn Xuân
+          - listitem [ref=e500]:
+            - link "Mẫu thiệp Đêm Sao" [ref=e501] [cursor=pointer]:
+              - /url: /mau/dem-sao
+              - img "Mẫu thiệp Đêm Sao" [ref=e503]
+              - generic: Đêm Sao
+          - listitem [ref=e504]:
+            - link "Mẫu thiệp Giấy Xưa" [ref=e505] [cursor=pointer]:
+              - /url: /mau/giay-xua
+              - img "Mẫu thiệp Giấy Xưa" [ref=e507]
+              - generic: Giấy Xưa
+          - listitem [ref=e508]:
+            - link "Mẫu thiệp Anh Đào" [ref=e509] [cursor=pointer]:
+              - /url: /mau/anh-dao
+              - img "Mẫu thiệp Anh Đào" [ref=e511]
+              - generic: Anh Đào
+          - listitem [ref=e512]:
+            - link "Mẫu thiệp Ngọc Bích" [ref=e513] [cursor=pointer]:
+              - /url: /mau/ngoc-bich
+              - img "Mẫu thiệp Ngọc Bích" [ref=e515]
+              - generic: Ngọc Bích
+          - listitem [ref=e516]:
+            - link "Mẫu thiệp Vòm Đất" [ref=e517] [cursor=pointer]:
+              - /url: /mau/vom-dat
+              - img "Mẫu thiệp Vòm Đất" [ref=e519]
+              - generic: Vòm Đất
+          - listitem [ref=e520]:
+            - link "Mẫu thiệp Nắng Hạ" [ref=e521] [cursor=pointer]:
+              - /url: /mau/nang-ha
+              - img "Mẫu thiệp Nắng Hạ" [ref=e523]
+              - generic: Nắng Hạ
+          - listitem [ref=e524]:
+            - link "Mẫu thiệp Biển Ngọc" [ref=e525] [cursor=pointer]:
+              - /url: /mau/bien-ngoc
+              - img "Mẫu thiệp Biển Ngọc" [ref=e527]
+              - generic: Biển Ngọc
+          - listitem [ref=e528]:
+            - link "Mẫu thiệp Mẫu Đơn" [ref=e529] [cursor=pointer]:
+              - /url: /mau/mau-don
+              - img "Mẫu thiệp Mẫu Đơn" [ref=e531]
+              - generic: Mẫu Đơn
+          - listitem [ref=e532]:
+            - link "Mẫu thiệp Tử Đằng" [ref=e533] [cursor=pointer]:
+              - /url: /mau/tu-dang
+              - img "Mẫu thiệp Tử Đằng" [ref=e535]
+              - generic: Tử Đằng
+          - listitem [ref=e536]:
+            - link "Mẫu thiệp Macaron" [ref=e537] [cursor=pointer]:
+              - /url: /mau/macaron
+              - img "Mẫu thiệp Macaron" [ref=e539]
+              - generic: Macaron
+          - listitem [aria-hidden] [ref=e540]:
+            - link [ref=e541] [cursor=pointer]:
+              - /url: /mau/huong-cang
+              - generic: Hương Cảng Hỷ Sự
+          - listitem [aria-hidden] [ref=e543]:
+            - link [ref=e544] [cursor=pointer]:
+              - /url: /mau/hoai-niem
+              - generic: Hoài Niệm
+          - listitem [aria-hidden] [ref=e546]:
+            - link [ref=e547] [cursor=pointer]:
+              - /url: /mau/moc-thu
+              - generic: Mộc Thư
+          - listitem [aria-hidden] [ref=e549]:
+            - link [ref=e550] [cursor=pointer]:
+              - /url: /mau/hy-su-vintage
+              - generic: Hỷ Sự Vintage
+          - listitem [aria-hidden] [ref=e552]:
+            - link [ref=e553] [cursor=pointer]:
+              - /url: /mau/vintage-1
+              - generic: Vintage 1 · Hỷ Sự Xưa
+          - listitem [aria-hidden] [ref=e555]:
+            - link [ref=e556] [cursor=pointer]:
+              - /url: /mau/do-son
+              - generic: Đỏ Son
+          - listitem [aria-hidden] [ref=e558]:
+            - link [ref=e559] [cursor=pointer]:
+              - /url: /mau/kem-sua
+              - generic: Kem Sữa
+          - listitem [aria-hidden] [ref=e561]:
+            - link [ref=e562] [cursor=pointer]:
+              - /url: /mau/luc-bao
+              - generic: Lục Bảo
+          - listitem [aria-hidden] [ref=e564]:
+            - link [ref=e565] [cursor=pointer]:
+              - /url: /mau/bien-hen
+              - generic: Biển Hẹn
+          - listitem [aria-hidden] [ref=e567]:
+            - link [ref=e568] [cursor=pointer]:
+              - /url: /mau/thuoc-phim
+              - generic: Thước Phim
+          - listitem [aria-hidden] [ref=e570]:
+            - link [ref=e571] [cursor=pointer]:
+              - /url: /mau/ngoc-trai
+              - generic: Ngọc Trai
+          - listitem [aria-hidden] [ref=e573]:
+            - link [ref=e574] [cursor=pointer]:
+              - /url: /mau/song-hy-kim
+              - generic: Song Hỷ Kim
+          - listitem [aria-hidden] [ref=e576]:
+            - link [ref=e577] [cursor=pointer]:
+              - /url: /mau/keo-ngot
+              - generic: Kẹo Ngọt
+          - listitem [aria-hidden] [ref=e579]:
+            - link [ref=e580] [cursor=pointer]:
+              - /url: /mau/hoang-gia
+              - generic: Hoàng Gia
+          - listitem [aria-hidden] [ref=e582]:
+            - link [ref=e583] [cursor=pointer]:
+              - /url: /mau/sao-bang
+              - generic: Sao Băng
+          - listitem [aria-hidden] [ref=e585]:
+            - link [ref=e586] [cursor=pointer]:
+              - /url: /mau/thien-ha
+              - generic: Thiên Hà
+          - listitem [aria-hidden] [ref=e588]:
+            - link [ref=e589] [cursor=pointer]:
+              - /url: /mau/tap-chi
+              - generic: Tạp Chí
+          - listitem [aria-hidden] [ref=e591]:
+            - link [ref=e592] [cursor=pointer]:
+              - /url: /mau/tap-chi-2
+              - generic: Tạp Chí 2
+          - listitem [aria-hidden] [ref=e594]:
+            - link [ref=e595] [cursor=pointer]:
+              - /url: /mau/dong-co
+              - generic: Đồng Cỏ
+          - listitem [aria-hidden] [ref=e597]:
+            - link [ref=e598] [cursor=pointer]:
+              - /url: /mau/nhung-do
+              - generic: Nhung Đỏ
+          - listitem [aria-hidden] [ref=e600]:
+            - link [ref=e601] [cursor=pointer]:
+              - /url: /mau/nhung-hy
+              - generic: Nhung Hỷ
+          - listitem [aria-hidden] [ref=e603]:
+            - link [ref=e604] [cursor=pointer]:
+              - /url: /mau/o-liu
+              - generic: Ô Liu
+          - listitem [aria-hidden] [ref=e606]:
+            - link [ref=e607] [cursor=pointer]:
+              - /url: /mau/hong-phan
+              - generic: Hồng Phấn
+          - listitem [aria-hidden] [ref=e609]:
+            - link [ref=e610] [cursor=pointer]:
+              - /url: /mau/sen-hac
+              - generic: Sen Hạc
+          - listitem [aria-hidden] [ref=e612]:
+            - link [ref=e613] [cursor=pointer]:
+              - /url: /mau/vang-do
+              - generic: Vang Đỏ
+          - listitem [aria-hidden] [ref=e615]:
+            - link [ref=e616] [cursor=pointer]:
+              - /url: /mau/ky-vat
+              - generic: Kỷ Vật
+          - listitem [aria-hidden] [ref=e618]:
+            - link [ref=e619] [cursor=pointer]:
+              - /url: /mau/tinh-khoi
+              - generic: Tinh Khôi
+          - listitem [aria-hidden] [ref=e621]:
+            - link [ref=e622] [cursor=pointer]:
+              - /url: /mau/hy-do
+              - generic: Hỷ Đỏ
+          - listitem [aria-hidden] [ref=e624]:
+            - link [ref=e625] [cursor=pointer]:
+              - /url: /mau/sen-hong
+              - generic: Sen Hồng
+          - listitem [aria-hidden] [ref=e627]:
+            - link [ref=e628] [cursor=pointer]:
+              - /url: /mau/toi-gian
+              - generic: Tối Giản
+          - listitem [aria-hidden] [ref=e630]:
+            - link [ref=e631] [cursor=pointer]:
+              - /url: /mau/vuon-xuan
+              - generic: Vườn Xuân
+          - listitem [aria-hidden] [ref=e633]:
+            - link [ref=e634] [cursor=pointer]:
+              - /url: /mau/dem-sao
+              - generic: Đêm Sao
+          - listitem [aria-hidden] [ref=e636]:
+            - link [ref=e637] [cursor=pointer]:
+              - /url: /mau/giay-xua
+              - generic: Giấy Xưa
+          - listitem [aria-hidden] [ref=e639]:
+            - link [ref=e640] [cursor=pointer]:
+              - /url: /mau/anh-dao
+              - generic: Anh Đào
+          - listitem [aria-hidden] [ref=e642]:
+            - link [ref=e643] [cursor=pointer]:
+              - /url: /mau/ngoc-bich
+              - generic: Ngọc Bích
+          - listitem [aria-hidden] [ref=e645]:
+            - link [ref=e646] [cursor=pointer]:
+              - /url: /mau/vom-dat
+              - generic: Vòm Đất
+          - listitem [aria-hidden] [ref=e648]:
+            - link [ref=e649] [cursor=pointer]:
+              - /url: /mau/nang-ha
+              - generic: Nắng Hạ
+          - listitem [aria-hidden] [ref=e651]:
+            - link [ref=e652] [cursor=pointer]:
+              - /url: /mau/bien-ngoc
+              - generic: Biển Ngọc
+          - listitem [aria-hidden] [ref=e654]:
+            - link [ref=e655] [cursor=pointer]:
+              - /url: /mau/mau-don
+              - generic: Mẫu Đơn
+          - listitem [aria-hidden] [ref=e657]:
+            - link [ref=e658] [cursor=pointer]:
+              - /url: /mau/tu-dang
+              - generic: Tử Đằng
+          - listitem [aria-hidden] [ref=e660]:
+            - link [ref=e661] [cursor=pointer]:
+              - /url: /mau/macaron
+              - generic: Macaron
+        - link "Xem thêm mẫu thiệp" [ref=e664] [cursor=pointer]:
+          - /url: /mau
+      - generic [ref=e668]:
+        - generic [ref=e669]:
+          - generic [ref=e670]: Vì sao chọn Invio
+          - heading "Một tấm thiệp, đủ mọi thứ cho ngày cưới" [level=2] [ref=e671]
+        - generic [ref=e672]:
+          - article [ref=e675]:
+            - generic [aria-hidden] [ref=e680]: "01"
+            - heading "Thiết kế tinh tế" [level=3] [ref=e681]
+            - paragraph [ref=e682]: 41 mẫu từ truyền thống tới hiện đại, chăm chút từng nét chữ, từng khoảng thở. Đẹp trên điện thoại, máy tính bảng lẫn laptop.
+          - article [ref=e687]:
+            - generic [aria-hidden] [ref=e692]: "02"
+            - heading "Trải nghiệm cảm xúc" [level=3] [ref=e693]
+            - paragraph [ref=e694]: Mở cổng cưới, vén khăn voan, nhạc nền và hoa rơi khi cuộn. Khách mở thiệp như được bước vào ngày vui của hai bạn.
+          - article [ref=e699]:
+            - generic [aria-hidden] [ref=e704]: "03"
+            - heading "Thao tác đơn giản" [level=3] [ref=e705]
+            - paragraph [ref=e706]: Điền theo từng bước, thiệp hiện ngay khi gõ. Không cần biết thiết kế, sửa lúc nào link đã gửi cũng tự cập nhật.
+          - article [ref=e711]:
+            - generic [aria-hidden] [ref=e717]: "04"
+            - heading "Tiết kiệm & hiện đại" [level=3] [ref=e718]
+            - paragraph [ref=e719]: Không in ấn, không phí gửi. Khách xác nhận tham dự, gửi lời chúc và mừng cưới qua QR ngay trên thiệp.
+      - generic [ref=e723]:
+        - generic [ref=e724]:
+          - generic [ref=e725]: Đơn giản & nhanh chóng
+          - heading "Tạo thiệp cưới chỉ với 5 bước" [level=2] [ref=e726]
+          - paragraph [ref=e727]: Tự chạy qua từng bước, hoặc bấm vào một bước để xem trên điện thoại bên cạnh.
+        - generic [ref=e728]:
+          - list [ref=e729]:
+            - listitem [ref=e730]:
+              - button "1 Chọn mẫu ưng ý Lướt 41 mẫu, xem thử từng mẫu ngay trên điện thoại. Đổi mẫu lúc nào cũng được, nội dung vẫn giữ nguyên. 41 mẫu sẵn sàng" [expanded] [ref=e731]:
+                - generic [ref=e732]: "1"
+                - generic [ref=e733]:
+                  - generic [ref=e734]: Chọn mẫu ưng ý
+                  - generic [ref=e736]:
+                    - generic [ref=e737]: Lướt 41 mẫu, xem thử từng mẫu ngay trên điện thoại. Đổi mẫu lúc nào cũng được, nội dung vẫn giữ nguyên.
+                    - generic [ref=e738]: 41 mẫu sẵn sàng
+            - listitem [ref=e742]:
+              - button "2 Điền thông tin Tên hai bên gia đình, ngày giờ, địa điểm và ngày âm lịch. Gõ tới đâu, thiệp hiện tới đó. Xem trước tức thì" [ref=e743]:
+                - generic [ref=e744]: "2"
+                - generic [ref=e745]:
+                  - generic [ref=e746]: Điền thông tin
+                  - generic:
+                    - generic:
+                      - generic [ref=e747]: Tên hai bên gia đình, ngày giờ, địa điểm và ngày âm lịch. Gõ tới đâu, thiệp hiện tới đó.
+                      - generic [ref=e748]: Xem trước tức thì
+            - listitem [ref=e751]:
+              - button "3 Thêm ảnh & nhạc Ảnh cưới được tự nén cho khách mở nhanh. Nhạc nền phát khi khách chạm vào thiệp. Thư viện nhạc cưới" [ref=e752]:
+                - generic [ref=e753]: "3"
+                - generic [ref=e754]:
+                  - generic [ref=e755]: Thêm ảnh & nhạc
+                  - generic:
+                    - generic:
+                      - generic [ref=e756]: Ảnh cưới được tự nén cho khách mở nhanh. Nhạc nền phát khi khách chạm vào thiệp.
+                      - generic [ref=e757]: Thư viện nhạc cưới
+            - listitem [ref=e760]:
+              - button "4 Bật RSVP & mừng cưới Khách xác nhận tham dự, gửi lời chúc và mừng cưới qua mã VietQR, tiền vào thẳng tài khoản của bạn. Có ở mọi gói" [ref=e761]:
+                - generic [ref=e762]: "4"
+                - generic [ref=e763]:
+                  - generic [ref=e764]: Bật RSVP & mừng cưới
+                  - generic:
+                    - generic:
+                      - generic [ref=e765]: Khách xác nhận tham dự, gửi lời chúc và mừng cưới qua mã VietQR, tiền vào thẳng tài khoản của bạn.
+                      - generic [ref=e766]: Có ở mọi gói
+            - listitem [ref=e769]:
+              - button "5 Gửi link cho khách Gửi qua Zalo, Facebook, Messenger hoặc in mã QR. Sửa lúc nào, link đã gửi cũng tự cập nhật. Chọn ảnh hiện khi gửi link" [ref=e770]:
+                - generic [ref=e771]: "5"
+                - generic [ref=e772]:
+                  - generic [ref=e773]: Gửi link cho khách
+                  - generic:
+                    - generic:
+                      - generic [ref=e774]: Gửi qua Zalo, Facebook, Messenger hoặc in mã QR. Sửa lúc nào, link đã gửi cũng tự cập nhật.
+                      - generic [ref=e775]: Chọn ảnh hiện khi gửi link
+          - generic [ref=e782]:
+            - generic [ref=e783]: "Đang xem: Tinh Khôi"
+            - generic [ref=e796]:
+              - generic [ref=e797]:
+                - generic [ref=e798]: Thông tin lễ cưới
+                - generic [ref=e799]: Lưu
+              - generic [ref=e800]:
+                - generic [ref=e801]:
+                  - generic [ref=e802]:
+                    - generic [ref=e803]: Chú rể
+                    - generic [ref=e804]: Minh Hoàng
+                  - generic [ref=e805]:
+                    - generic [ref=e806]: Cô dâu
+                    - generic [ref=e807]: Ngọc Lan
+                - generic [ref=e809]:
+                  - generic [ref=e810]: Nhà trai
+                  - generic [ref=e811]: Ông Nguyễn Văn Hùng
+                - generic [ref=e812]:
+                  - generic [ref=e813]: Nhà gái
+                  - generic [ref=e814]: Ông Trần Văn Phúc
+                - generic [ref=e815]:
+                  - generic [ref=e816]:
+                    - generic [ref=e817]: Ngày cưới
+                    - generic [ref=e818]: 12.12.2026
+                  - generic [ref=e819]:
+                    - generic [ref=e820]: Giờ
+                    - generic [ref=e821]: 11:00
+                - generic [ref=e822]:
+                  - generic [ref=e823]: Ngày âm lịch (tùy chọn)
+                  - generic [ref=e824]: Ngày 4 tháng 11 năm Bính Ngọ
+                - generic [ref=e825]: ● Thiệp cập nhật ngay khi gõ
+            - generic [ref=e826]:
+              - generic [ref=e827]:
+                - generic [ref=e828]: Ảnh & nhạc
+                - generic [ref=e829]: Lưu
+              - generic [ref=e830]:
+                - generic [ref=e831]: Album cưới · 8 ảnh
+                - generic [ref=e833]:
+                  - generic [ref=e834]: +
+                  - text: Thêm ảnh
+                - generic [ref=e835]: Canon in D
+                - generic [ref=e845]: Phát nhạc khi khách mở thiệp
+            - generic [ref=e846]:
+              - generic [ref=e847]:
+                - generic [ref=e848]: RSVP & mừng cưới
+                - generic [ref=e849]: Lưu
+              - generic [ref=e850]:
+                - generic [ref=e851]:
+                  - text: Bạn sẽ đến chứ?
+                  - generic [ref=e852]:
+                    - generic [ref=e853]: Sẽ đến
+                    - generic [ref=e854]: Tiếc quá
+                - generic [ref=e855]:
+                  - generic [ref=e856]:
+                    - generic [ref=e857]: Khách phản hồi
+                    - generic [ref=e858]: 29 khách
+                  - generic [ref=e862]:
+                    - generic [ref=e863]: 23 sẽ đến
+                    - generic [ref=e864]: 6 không đến
+                - generic [ref=e875]:
+                  - generic [ref=e876]: Mừng cưới qua QR
+                  - text: VietQR · vào thẳng tài khoản
+                - generic [ref=e877]: “Chúc hai bạn trăm năm hạnh phúc, sớm có tin vui nha!” — Minh Anh
+            - generic [ref=e878]:
+              - generic [ref=e879]:
+                - generic [ref=e880]: Gửi thiệp
+                - generic [ref=e881]: Lưu
+              - generic [ref=e882]:
+                - generic [ref=e883]: invio.click/t/hoang-lan?g=anh-minh
+                - generic [ref=e884]:
+                  - generic [ref=e885]: Zalo
+                  - generic [ref=e887]: Facebook
+                  - generic [ref=e889]: Messenger
+                  - generic [ref=e891]: Sao chép
+                - generic [ref=e893]: "Khách nhận được trong khung chat:"
+                - generic [ref=e894]:
+                  - generic [ref=e895]: Mời bạn tới dự lễ cưới tụi mình nhé 💌
+                  - generic [ref=e897]:
+                    - generic [ref=e898]: Hoàng & Lan · Thiệp cưới
+                    - text: invio.click
+                - generic [ref=e899]: Tải mã QR để in thiệp giấy
+        - link "Bắt đầu tạo thiệp" [ref=e914] [cursor=pointer]:
+          - /url: /dang-ky
+      - generic [ref=e918]:
+        - generic [ref=e919]:
+          - term [ref=e920]: mẫu thiệp thiết kế sẵn
+          - definition [ref=e921]: "41"
+        - generic [ref=e922]:
+          - term [ref=e923]: để có thiệp gửi đi
+          - definition [ref=e924]: 10 phút
+        - generic [ref=e925]:
+          - term [ref=e926]: để bắt đầu với gói Free
+          - definition [ref=e927]: 0đ
+        - generic [ref=e928]:
+          - term [ref=e929]: cặp đôi đã gửi thiệp
+          - definition [ref=e930]: 59+
+      - generic [ref=e932]:
+        - generic [ref=e933]:
+          - generic [ref=e934]: Bảng giá
+          - heading "Tạo miễn phí, ưng ý mới trả" [level=2] [ref=e935]
+          - paragraph [ref=e936]: Thanh toán một lần, không phí gia hạn. Nâng gói lúc nào cũng chỉ trả phần chênh lệch.
+        - generic [ref=e937]:
+          - article [ref=e938]:
+            - heading "Free" [level=3] [ref=e939]
+            - paragraph [ref=e940]: Dành cho bạn muốn làm quen với Invio
+            - generic [ref=e941]:
+              - paragraph [ref=e942]: 0đ
+              - paragraph [ref=e943]: miễn phí, không cần thẻ
+            - list [ref=e944]:
+              - listitem [ref=e945]: Lưu thiệp 6 tháng
+              - listitem [ref=e948]: 10 ảnh · 300 lượt xem
+              - listitem [ref=e951]: Mẫu miễn phí
+              - listitem [ref=e954]: 12 cảnh · video 720p, có logo
+              - listitem [ref=e957]: Trình thiết kế website
+              - listitem [ref=e960]: Thư viện nhạc phổ biến
+              - listitem [ref=e963]: "Credit AI: 1 credit"
+              - listitem [ref=e966]: Hộp mừng (QR ngân hàng)
+              - listitem [ref=e969]: Thống kê khách theo nhà trai / nhà gái
+              - listitem [ref=e972]: Gói lưu niệm tải về (ảnh, lời chúc, danh sách khách)
+              - listitem [ref=e975]:
+                - generic [aria-hidden] [ref=e976]: –
+                - text: Có watermark Invio
+            - link "Bắt đầu miễn phí" [ref=e977] [cursor=pointer]:
+              - /url: /dang-ky
+          - article [ref=e978]:
+            - generic [ref=e979]: Lựa chọn phổ biến
+            - heading "Basic" [level=3] [ref=e980]
+            - paragraph [ref=e981]: Phù hợp cho hầu hết người dùng
+            - generic [ref=e982]:
+              - paragraph [ref=e983]:
+                - generic [ref=e984]: 199.000đ
+                - generic [ref=e985]: −50% · Ưu đãi tới hết tháng 12
+              - paragraph [ref=e986]: 99.000đ
+              - paragraph [ref=e987]: tiết kiệm 100.000đ · thanh toán một lần
+            - list [ref=e988]:
+              - listitem [ref=e989]: "Mọi thứ của gói Free, thêm:"
+              - listitem [ref=e990]: Lưu thiệp 1 năm
+              - listitem [ref=e993]: 50 ảnh · 10.000 lượt xem
+              - listitem [ref=e996]: Mẫu miễn phí + Basic
+              - listitem [ref=e999]: 40 cảnh · video 1080p
+              - listitem [ref=e1002]: Xóa watermark
+              - listitem [ref=e1005]: Tuỳ chỉnh hộp quà tặng và lời chúc
+              - listitem [ref=e1008]: Khách gửi ảnh qua mã QR trên bàn tiệc (100 ảnh)
+              - listitem [ref=e1011]: "Trình chiếu: mọi mẫu, hiệu ứng, chuyển cảnh riêng"
+              - listitem [ref=e1014]: "Trình chiếu: video nền động (sao lấp lánh, tuyết rơi, ánh vàng…)"
+              - listitem [ref=e1017]: Trình chiếu không logo, video Full HD
+              - listitem [ref=e1020]: "Trình chiếu: nhạc tự tải"
+            - link "Chọn gói Basic" [ref=e1023] [cursor=pointer]:
+              - /url: /dang-ky?next=%2Fnang-cap
+          - article [ref=e1024]:
+            - generic [ref=e1025]: Trọn vẹn nhất
+            - heading "Premium" [level=3] [ref=e1026]
+            - paragraph [ref=e1027]: Giải pháp cao cấp và toàn diện
+            - generic [ref=e1028]:
+              - paragraph [ref=e1029]:
+                - generic [ref=e1030]: 299.000đ
+                - generic [ref=e1031]: −33% · Ưu đãi tới hết tháng 12
+              - paragraph [ref=e1032]: 199.000đ
+              - paragraph [ref=e1033]: tiết kiệm 100.000đ · thanh toán một lần
+            - list [ref=e1034]:
+              - listitem [ref=e1035]: "Mọi thứ của gói Basic, thêm:"
+              - listitem [ref=e1036]: Lưu thiệp 3 năm
+              - listitem [ref=e1039]: 100 ảnh · 50.000 lượt xem
+              - listitem [ref=e1042]: Tất cả mẫu
+              - listitem [ref=e1045]: Không giới hạn cảnh · video 4K
+              - listitem [ref=e1048]: Upload nhạc riêng
+              - listitem [ref=e1051]: Tên khách mời tự động
+              - listitem [ref=e1054]: Tải lên font chữ tùy chỉnh
+              - listitem [ref=e1057]: Video trình chiếu 2K / 4K
+            - link "Chọn gói Premium" [ref=e1060] [cursor=pointer]:
+              - /url: /dang-ky?next=%2Fnang-cap
+      - generic [ref=e1062]:
+        - generic [ref=e1063]:
+          - generic [ref=e1064]: Giải đáp thắc mắc
+          - heading "Câu hỏi thường gặp" [level=2] [ref=e1065]
+        - generic [ref=e1066]:
+          - generic [ref=e1068]:
+            - heading [level=3] [ref=e1069]:
+              - button "Tôi không biết thiết kế, có làm được không?" [ref=e1070] [cursor=pointer]:
+                - generic [aria-hidden] [ref=e1071]: "?"
+            - region "Tôi không biết thiết kế, có làm được không?":
+              - paragraph [ref=e1076]: Được. Mọi mẫu đều thiết kế sẵn; bạn chỉ chọn mẫu và điền thông tin theo từng bước, thiệp hiện ngay trên khung điện thoại.
+          - generic [ref=e1078]:
+            - heading [level=3] [ref=e1079]:
+              - button "Gửi thiệp qua Zalo, Facebook, Messenger được không?" [ref=e1080] [cursor=pointer]:
+                - generic [aria-hidden] [ref=e1081]: "?"
+            - region "Gửi thiệp qua Zalo, Facebook, Messenger được không?":
+              - paragraph [ref=e1086]: Được. Mỗi thiệp có một link, gửi qua bất kỳ ứng dụng chat nào; khách bấm là mở ngay, không cần cài app hay đăng ký. Bạn còn chọn được ảnh hiện trong khung chat khi gửi link.
+          - generic [ref=e1088]:
+            - heading [level=3] [ref=e1089]:
+              - button "Gửi thiệp rồi có sửa được nữa không?" [ref=e1090] [cursor=pointer]:
+                - generic [aria-hidden] [ref=e1091]: "?"
+            - region "Gửi thiệp rồi có sửa được nữa không?":
+              - paragraph [ref=e1096]: Có. Mọi thay đổi cập nhật ngay trên link đã gửi, không cần gửi lại cho khách. Đổi mẫu cũng không mất nội dung.
+          - generic [ref=e1098]:
+            - heading [level=3] [ref=e1099]:
+              - button "Tiền mừng qua QR có đi qua hệ thống không?" [ref=e1100] [cursor=pointer]:
+                - generic [aria-hidden] [ref=e1101]: "?"
+            - region "Tiền mừng qua QR có đi qua hệ thống không?":
+              - paragraph [ref=e1106]: Không. Mã QR theo chuẩn VietQR trỏ thẳng tới tài khoản của bạn; khách chuyển khoản bằng app ngân hàng, Invio không giữ đồng nào của bạn.
+          - generic [ref=e1108]:
+            - heading [level=3] [ref=e1109]:
+              - button "Làm sao để mỗi khách thấy tên mình trên thiệp?" [ref=e1110] [cursor=pointer]:
+                - generic [aria-hidden] [ref=e1111]: "?"
+            - region "Làm sao để mỗi khách thấy tên mình trên thiệp?":
+              - paragraph [ref=e1116]: Thêm khách vào danh sách (dán cả cột từ Excel cũng được), mỗi người có một link riêng. Bạn còn biết ai đã mở thiệp và ai đã xác nhận. Tính năng có ở gói Premium.
+          - generic [ref=e1118]:
+            - heading [level=3] [ref=e1119]:
+              - button "Làm sao biết khách nào thuộc nhà trai, nhà gái?" [ref=e1120] [cursor=pointer]:
+                - generic [aria-hidden] [ref=e1121]: "?"
+            - region "Làm sao biết khách nào thuộc nhà trai, nhà gái?":
+              - paragraph [ref=e1126]: Gửi link riêng cho từng bên (có sẵn trong bảng điều khiển), hoặc gán bên khi thêm danh sách khách. Khách mở link chung thì tự chọn khi xác nhận. Bạn xem số khách mỗi bên và xuất Excel để xếp bàn.
+          - generic [ref=e1128]:
+            - heading [level=3] [ref=e1129]:
+              - button "Khách gửi ảnh chụp trong tiệc thế nào?" [ref=e1130] [cursor=pointer]:
+                - generic [aria-hidden] [ref=e1131]: "?"
+            - region "Khách gửi ảnh chụp trong tiệc thế nào?":
+              - paragraph [ref=e1136]: In thẻ QR (có sẵn mẫu A4) đặt lên bàn. Khách quét bằng camera điện thoại là gửi ảnh, không cần cài app. Bạn duyệt trước khi ảnh hiện trên tường kỷ niệm. Có từ gói Basic (100 ảnh), Premium nhận tới 500 ảnh.
+          - generic [ref=e1138]:
+            - heading [level=3] [ref=e1139]:
+              - button "Thiệp được lưu trong bao lâu?" [ref=e1140] [cursor=pointer]:
+                - generic [aria-hidden] [ref=e1141]: "?"
+            - region "Thiệp được lưu trong bao lâu?":
+              - paragraph [ref=e1146]: Gói Free lưu 6 tháng, Basic 1 năm, Premium 3 năm. Trước khi hết hạn, bạn tải được gói lưu niệm (.zip) gồm trang kỷ niệm mở không cần mạng, toàn bộ ảnh, lời chúc và danh sách khách.
+          - generic [ref=e1148]:
+            - heading [level=3] [ref=e1149]:
+              - button "Gói Free khác gì gói trả phí?" [ref=e1150] [cursor=pointer]:
+                - generic [aria-hidden] [ref=e1151]: "?"
+            - region "Gói Free khác gì gói trả phí?":
+              - paragraph [ref=e1156]: Gói Free có 10 ảnh, 300 lượt xem, đã có RSVP, lời chúc và hộp mừng QR nhưng kèm watermark. Basic bỏ watermark, cho tuỳ chỉnh hộp quà, lời chúc và nhận ảnh khách gửi qua QR; Premium thêm nhạc riêng, tên khách mời tự động và font tùy chỉnh. Thanh toán một lần, nâng gói chỉ trả phần chênh lệch.
+      - generic [ref=e1158]:
+        - heading "Sẵn sàng cho ngày trọng đại?" [level=2] [ref=e1159]:
+          - generic [ref=e1160]: Sẵn sàng cho
+          - emphasis [ref=e1164]: ngày trọng đại?
+        - paragraph [ref=e1165]: Tạo miễn phí, có thiệp gửi đi chỉ trong 10 phút. Cần thêm gì thì nâng cấp sau.
+        - generic [ref=e1166]:
+          - link "Tạo thiệp cưới miễn phí" [ref=e1167] [cursor=pointer]:
+            - /url: /dang-ky
+          - link "Liên hệ hỗ trợ" [ref=e1170] [cursor=pointer]:
+            - /url: https://zalo.me/0967064023
+    - contentinfo [ref=e1171]:
+      - generic [ref=e1172]:
+        - generic [ref=e1173]:
+          - generic [ref=e1174]: invio
+          - paragraph [ref=e1180]: "Invio là cách gọi tắt dễ thương của “invitation online”. Tụi mình giúp bạn gửi lời mời ngày vui tới mọi người: xinh xắn, gọn gàng và ấm áp."
+          - list "Invio trên mạng xã hội" [ref=e1181]:
+            - listitem [ref=e1182]:
+              - link "Invio trên Facebook" [ref=e1183] [cursor=pointer]:
+                - /url: https://www.facebook.com/profile.php?id=61596375633641
+            - listitem [ref=e1186]:
+              - link "Invio trên Zalo" [ref=e1187] [cursor=pointer]:
+                - /url: https://zalo.me/0967064023
+        - generic [ref=e1190]:
+          - generic [ref=e1191]: Sản phẩm
+          - link "Mẫu thiệp" [ref=e1192] [cursor=pointer]:
+            - /url: /mau
+          - link "Trình chiếu ảnh cưới" [ref=e1193] [cursor=pointer]:
+            - /url: /trinh-chieu
+          - link "Tính năng" [ref=e1194] [cursor=pointer]:
+            - /url: /#features
+          - link "Bảng giá" [ref=e1195] [cursor=pointer]:
+            - /url: /#pricing
+        - generic [ref=e1196]:
+          - generic [ref=e1197]: Hỗ trợ
+          - link "Hướng dẫn" [ref=e1198] [cursor=pointer]:
+            - /url: /#steps
+          - link "Hỏi đáp" [ref=e1199] [cursor=pointer]:
+            - /url: /#faq
+          - link "Liên hệ" [ref=e1200] [cursor=pointer]:
+            - /url: https://zalo.me/0967064023
+        - generic [ref=e1201]:
+          - generic [ref=e1202]: Về Invio
+          - link "Đăng nhập" [ref=e1203] [cursor=pointer]:
+            - /url: /dang-nhap
+          - link "Thông tin doanh nghiệp" [ref=e1204] [cursor=pointer]:
+            - /url: /phap-ly/thong-tin-doanh-nghiep
+          - link "Tất cả chính sách" [ref=e1205] [cursor=pointer]:
+            - /url: /phap-ly
+        - generic [ref=e1206]:
+          - generic [ref=e1207]: Pháp lý
+          - link "Điều khoản dịch vụ" [ref=e1208] [cursor=pointer]:
+            - /url: /phap-ly/dieu-khoan-dich-vu
+          - link "Chính sách bảo mật" [ref=e1209] [cursor=pointer]:
+            - /url: /phap-ly/chinh-sach-bao-mat
+          - link "Điều kiện giao dịch" [ref=e1210] [cursor=pointer]:
+            - /url: /phap-ly/dieu-kien-giao-dich
+          - link "Thanh toán" [ref=e1211] [cursor=pointer]:
+            - /url: /phap-ly/chinh-sach-thanh-toan
+          - link "Hoàn tiền" [ref=e1212] [cursor=pointer]:
+            - /url: /phap-ly/chinh-sach-hoan-tien
+          - link "Khiếu nại" [ref=e1213] [cursor=pointer]:
+            - /url: /phap-ly/giai-quyet-khieu-nai
+      - generic [ref=e1214]:
+        - generic [ref=e1215]:
+          - text: © 2026 Invio · invio.click · Đang cập nhật ·
+          - button "Cài đặt cookie" [ref=e1216] [cursor=pointer]
+        - generic [ref=e1217]: "MST / Mã số ĐKKD: Đang cập nhật · Địa chỉ: Đang cập nhật"
+        - generic [ref=e1218]: "Email: inviocontact@gmail.com"
+    - button [aria-hidden]:
+      - generic [aria-hidden]: ♥
+      - generic [aria-hidden]: ♥
+    - link "Liên hệ hỗ trợ" [ref=e1219] [cursor=pointer]:
+      - /url: https://zalo.me/0967064023
+  - alert [ref=e1222]

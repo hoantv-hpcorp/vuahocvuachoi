@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PendingLink } from "@/components/PendingLink";
 import { Icon, type IconName } from "@/components/Icon";
 
 const tabs: { key: "exams" | "history" | "profiles"; label: string; href: string; icon: IconName }[] = [
@@ -11,7 +11,7 @@ export function TabBar({ active }: { active: "exams" | "history" | "profiles" })
   return (
     <nav className="tabbar" aria-label="Điều hướng chính">
       {tabs.map((tab) => (
-        <Link
+        <PendingLink
           key={tab.key}
           href={tab.href}
           className={`tab${tab.key === active ? " on" : ""}`}
@@ -19,7 +19,7 @@ export function TabBar({ active }: { active: "exams" | "history" | "profiles" })
         >
           <Icon name={tab.icon} />
           {tab.label}
-        </Link>
+        </PendingLink>
       ))}
     </nav>
   );

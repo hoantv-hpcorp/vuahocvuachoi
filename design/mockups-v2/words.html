@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Từ vựng toán · Luyện đề cùng con</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .decks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .deck { padding: 18px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; border: 2px solid transparent; text-align: left; }
+  .deck.on { border-color: var(--leaf); }
+  .deck .emo { font-size: 28px; }
+  .deck b { font-size: 15px; }
+  .deck .bar { height: 6px; margin-top: 4px; }
+  .study { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 26px; align-items: start; }
+  .flash { perspective: 1200px; height: 320px; cursor: pointer; }
+  .flash .inner { position: relative; width: 100%; height: 100%; transition: transform .5s; transform-style: preserve-3d; }
+  .flash.flip .inner { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; border-radius: 28px; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 28px; text-align: center; box-shadow: var(--shadow-lg); }
+  .front { background: var(--card); }
+  .front .w { font-family: var(--display); font-size: 52px; font-weight: 800; color: var(--leaf-deep); line-height: 1; }
+  .front .ipa { color: var(--ink-3); font-size: 16px; }
+  .back { background: var(--leaf); color: #fff; transform: rotateY(180deg); }
+  .back .vi { font-size: 30px; font-weight: 600; }
+  .back .ex { background: rgba(255,255,255,.14); padding: 12px 16px; border-radius: 14px; font-size: 15px; }
+  .flash-actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
+  .list { display: flex; flex-direction: column; }
+  .li { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+  .li:last-child { border: 0; }
+  .li b { font-size: 15px; }
+  .li span { color: var(--ink-2); font-size: 14px; }
+  .speak { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: var(--leaf-deep); background: var(--leaf-tint); }
+  .known { color: var(--leaf); }
+  @media (max-width: 1000px) { .decks { grid-template-columns: repeat(2, 1fr); } .study { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside data-nav="child" data-active="words"></aside>
+  <main class="main"><div class="wrap">
+    <div class="topbar"><div><h1>Từ vựng toán bằng tiếng Anh</h1><div class="sub">Hiểu đề nhanh hơn khi biết từ khoá</div></div></div>
+    <div class="decks">
+      <button class="deck on" data-pick="on"><span class="emo">⚖️</span><b>So sánh</b><span class="tiny muted">more, fewer, the most… · 12 từ</span><div class="bar"><i style="width:58%"></i></div></button>
+      <button class="deck" data-pick="on"><span class="emo">🔺</span><b>Hình học</b><span class="tiny muted">triangle, square, edge… · 16 từ</span><div class="bar"><i style="width:25%"></i></div></button>
+      <button class="deck" data-pick="on"><span class="emo">📅</span><b>Ngày & tháng</b><span class="tiny muted">Monday, January… · 19 từ</span><div class="bar"><i style="width:100%"></i></div></button>
+      <button class="deck" data-pick="on"><span class="emo">🕒</span><b>Thời gian & tiền</b><span class="tiny muted">o'clock, half past, coin… · 14 từ</span><div class="bar"><i style="width:0%"></i></div></button>
+    </div>
+    <div class="note">Mở rộng trang "Ngày và tháng" hiện có thành bộ thẻ từ vựng theo chủ đề. Từ trong bộ được lấy từ những từ khoá xuất hiện nhiều nhất trong đề, và từ con hay bấm nút VI khi làm bài.</div>
+
+    <div class="study">
+      <div>
+        <div class="flash" onclick="this.classList.toggle('flip')">
+          <div class="inner">
+            <div class="face front"><span class="pill pill-gray">Thẻ 7 / 12 · chạm để lật</span><span class="w">fewer than</span><span class="ipa">/ˈfjuː.ɚ ðæn/</span><button class="btn btn-soft" onclick="event.stopPropagation()"><i data-i="sound"></i>Nghe</button></div>
+            <div class="face back"><span class="vi">ít hơn</span><div class="ex">"Ben has <b>3 fewer</b> apples <b>than</b> Anna."<br>Ben có <b>ít hơn</b> Anna 3 quả táo.</div></div>
+          </div>
+        </div>
+        <div class="flash-actions"><button class="btn btn-line"><i data-i="retry" class="sm"></i>Chưa nhớ</button><button class="btn btn-primary"><i data-i="check" class="sm"></i>Con nhớ rồi</button></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><h3>Cả bộ "So sánh"</h3><span class="tiny faint" style="margin-left:auto">7 / 12 đã nhớ</span></div>
+        <div class="list">
+          <div class="li"><b>more than</b><span>nhiều hơn</span><button class="speak"><i data-i="sound" class="sm"></i></button></div>
+          <div class="li"><b>fewer than</b><span>ít hơn (đếm được)</span><button class="speak"><i data-i="sound" class="sm"></i></button></div>
+          <div class="li"><b>the most</b><span>nhiều nhất</span><button class="speak"><i data-i="sound" class="sm"></i></button></div>
+          <div class="li"><b>the least</b><span>ít nhất</span><button class="speak"><i data-i="sound" class="sm"></i></button></div>
+          <div class="li"><b>twice as many</b><span>gấp đôi</span><button class="speak"><i data-i="sound" class="sm"></i></button></div>
+          <div class="li"><b>in total</b><span>tất cả, tổng cộng</span><button class="speak"><i data-i="sound" class="sm"></i></button></div>
+        </div>
+      </div>
+    </div>
+  </div></main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

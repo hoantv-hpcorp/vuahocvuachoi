@@ -1,6 +1,6 @@
 "use client";
-import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { NavigationFeedback, PendingLink } from "@/components/PendingLink";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { AppBar } from "@/components/AppBar";
 import { CloseIcon } from "@/components/CloseIcon";
@@ -60,6 +60,8 @@ export function Practice({ attemptId, title, activeMs, questions, initialAnswers
   const router = useRouter();
   const timer = useActiveTime(attemptId, activeMs);
   const [busy, setBusy] = useState(false);
+  const [openingReview, startNavigation] = useTransition();
+  const [leaving, setLeaving] = useState(false);
   const bodyRef = useRef<HTMLDivElement>(null);
   const pending = useRef(new Map<string, string>());
   const running = useRef(false);
@@ -86,11 +88,35 @@ export function Practice({ attemptId, title, activeMs, questions, initialAnswers
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, []);
+  useEffect(() => {
+    if (!leaving) return;
+    const clear = () => setLeaving(false);
+    // Direct visits may have no browser history entry to return to.
+    const timeout = window.setTimeout(clear, 4000);
+    window.addEventListener("pageshow", clear);
+    return () => {
+      window.clearTimeout(timeout);
+      window.removeEventListener("pageshow", clear);
+    };
+  }, [leaving]);
+  const exit = () => {
+    if ((running.current || pending.current.size) && !window.confirm("Câu trả lời chưa được lưu hết. Con có muốn rời trang?")) return;
+    setLeaving(true);
+    router.back();
+  };
   const answer = (id: string, value: string) => { setAnswers(previous => ({ ...previous, [id]: value })); pending.current.set(id, value); void flush(); };
   const submit = async () => {
     if (running.current || pending.current.size) return;
     setBusy(true);
-    try { await timer.save(); await submitAttempt(attemptId); router.push(`/review?attempt=${encodeURIComponent(attemptId)}`); } catch { setStatus("error"); } finally { setBusy(false); }
+    try {
+      await timer.save();
+      await submitAttempt(attemptId);
+      startNavigation(() => router.push(`/review?attempt=${encodeURIComponent(attemptId)}`));
+    } catch {
+      setStatus("error");
+    } finally {
+      setBusy(false);
+    }
   };
   const sections = questions.reduce<{ topic: string; questions: Question[] }[]>((groups, question) => {
     const last = groups[groups.length - 1];
@@ -103,9 +129,9 @@ export function Practice({ attemptId, title, activeMs, questions, initialAnswers
     setIndex(next);
     bodyRef.current?.scrollTo({ top: 0 });
   };
-  if (!section) return <Device><div className="body"><p>Đề này chưa có câu hỏi.</p><Link href="/exams">Về danh sách đề</Link></div></Device>;
+  if (!section) return <Device><div className="body"><p>Đề này chưa có câu hỏi.</p><PendingLink href="/exams">Về danh sách đề</PendingLink></div></Device>;
   const unanswered = questions.filter(item => !(answers[item.id] ?? "").trim()).length;
-  return <Device><AppBar><div className="title title-sm">{title}</div><span className="spacer" /><span aria-live="polite" className="savedot">{status === "saved" ? "Đã lưu" : status === "saving" ? "Đang lưu…" : "Chưa lưu"}</span><button type="button" className="btn btn-ghost close-btn" aria-label="Thoát" onClick={() => { if ((running.current || pending.current.size) && !window.confirm("Câu trả lời chưa được lưu hết. Con có muốn rời trang?")) return; router.back(); }}><CloseIcon /></button></AppBar>
+  return <Device><AppBar><div className="title title-sm">{title}</div><span className="spacer" /><span aria-live="polite" className="savedot">{status === "saved" ? "Đã lưu" : status === "saving" ? "Đang lưu…" : "Chưa lưu"}</span><button type="button" className="btn btn-ghost close-btn navigation-control" aria-label="Thoát" disabled={leaving} onClick={exit}><CloseIcon /><NavigationFeedback pending={leaving} label="Đang rời bài làm…" /></button></AppBar>
     <div className="timer-dock"><div className="exam-timer"><span role="timer" aria-label={`Thời gian làm bài ${formatElapsed(timer.elapsed)}`}>{formatElapsed(timer.elapsed)}</span><button type="button" className="timer-reset" aria-label="Đặt lại thời gian" title="Đặt lại thời gian" onClick={() => { if (window.confirm("Đặt lại thời gian làm bài về 0?")) void timer.reset(); }}><Icon name="reset" small /></button></div></div>
     <div className="body" ref={bodyRef}><div className="q-progress has-timer"><div className="track"><i style={{ width: `${(index + 1) / sections.length * 100}%` }} /></div><span className="count">Phần {index + 1} / {sections.length}</span></div>
       <nav className="grade-filters" aria-label="Các phần của đề thi">{sections.map((item, i) => <button type="button" key={i} className={`chip ${i === index ? "on" : ""}`} aria-current={i === index ? "step" : undefined} onClick={() => goToSection(i)}>{item.topic}</button>)}</nav>
@@ -115,7 +141,7 @@ export function Practice({ attemptId, title, activeMs, questions, initialAnswers
       {status === "error" && <p role="alert">Chưa lưu được câu trả lời. <button className="link-like" onClick={() => void flush()}>Thử lưu lại</button></p>}
     <div className="q-nav">{index > 0 && <button className="btn btn-soft q-back" onClick={() => goToSection(index - 1)}>Phần trước</button>}{index < sections.length - 1 ? <button className="btn btn-primary q-next" onClick={() => goToSection(index + 1)}>Phần tiếp theo</button> : <button className="btn btn-primary q-next" onClick={() => setConfirm(true)}>Nộp bài</button>}</div></div>
     {hints === null && <div className="scrim" role="dialog" aria-modal="true" aria-labelledby="hints-title"><div className="modal"><h2 id="hints-title">Cho phép gợi ý khi làm bài?</h2><p>Nếu cho phép, con có thể xem giải thích đề ở mỗi câu hỏi.</p><button type="button" className="btn btn-soft" onClick={() => setHints(false)}>Không</button><button type="button" className="btn btn-primary" onClick={() => setHints(true)}>Có</button></div></div>}
-    {confirm && <div className="scrim" role="dialog" aria-modal="true" aria-labelledby="submit-title"><div className="modal"><h2 id="submit-title">Con đã sẵn sàng nộp bài chưa?</h2><div className="stats"><div className="stat done"><b>{questions.length - unanswered}</b><span>câu đã trả lời</span></div><div className="stat open"><b>{unanswered}</b><span>câu còn trống</span></div></div><p>Sau khi nộp, con sẽ không thể sửa câu trả lời.</p><button className="btn btn-soft" onClick={() => setConfirm(false)}>Xem lại bài làm</button><button className="btn btn-primary" disabled={status !== "saved" || busy} onClick={() => void submit()}>{busy ? "Đang nộp…" : "Nộp bài"}</button>{status === "error" && <button className="link-like" onClick={() => void flush()}>Thử lưu lại</button>}</div></div>}
+    {confirm && <div className="scrim" role="dialog" aria-modal="true" aria-labelledby="submit-title"><div className="modal"><h2 id="submit-title">Con đã sẵn sàng nộp bài chưa?</h2><div className="stats"><div className="stat done"><b>{questions.length - unanswered}</b><span>câu đã trả lời</span></div><div className="stat open"><b>{unanswered}</b><span>câu còn trống</span></div></div><p>Sau khi nộp, con sẽ không thể sửa câu trả lời.</p><button className="btn btn-soft" onClick={() => setConfirm(false)}>Xem lại bài làm</button><button className="btn btn-primary" disabled={status !== "saved" || busy || openingReview} onClick={() => void submit()}><span aria-live="polite">{openingReview ? "Đang mở bài xem lại…" : busy ? "Đang nộp…" : "Nộp bài"}</span></button>{status === "error" && <button className="link-like" onClick={() => void flush()}>Thử lưu lại</button>}</div></div>}
   </Device>;
 }
 

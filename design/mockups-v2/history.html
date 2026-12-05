@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lịch sử · Luyện đề cùng con</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .month { font-size: 13px; font-weight: 600; color: var(--ink-3); margin: 26px 0 10px; text-transform: uppercase; letter-spacing: .06em; }
+  .h-row { display: grid; grid-template-columns: 64px 1fr auto auto; gap: 18px; align-items: center; padding: 16px 20px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); margin-bottom: 10px; }
+  .h-date { text-align: center; }
+  .h-date b { display: block; font-family: var(--display); font-size: 28px; line-height: 1; }
+  .h-date span { font-size: 12px; color: var(--ink-3); }
+  .h-main h3 { font-size: 16px; font-weight: 600; }
+  .h-main .m { display: flex; gap: 12px; font-size: 13px; color: var(--ink-3); margin-top: 4px; flex-wrap: wrap; }
+  .h-score { text-align: right; }
+  .h-score .num { font-size: 30px; color: var(--leaf-deep); }
+  .h-score small { color: var(--ink-3); font-size: 13px; }
+  .spark { width: 90px; height: 34px; }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .cmp .card { padding: 16px; }
+  .cmp-table { width: 100%; font-size: 13px; border-collapse: collapse; margin-top: 10px; }
+  .cmp-table td { padding: 8px 0; border-top: 1px solid var(--line); }
+  .cmp-table td:not(:first-child) { text-align: center; width: 70px; }
+  .ok { color: var(--leaf-deep); font-weight: 700; } .no { color: var(--berry-deep); font-weight: 700; }
+  @media (max-width: 700px) { .h-row { grid-template-columns: 52px 1fr auto; } .h-row .spark { display: none; } .cmp { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside data-nav="parent" data-active="history"></aside>
+  <main class="main"><div class="wrap">
+    <div class="topbar">
+      <div><h1>Lịch sử làm bài của Na</h1><div class="sub">9 bài · 2 đang làm dở</div></div>
+      <span class="spacer"></span>
+      <div class="seg"><button class="on" data-pick="on">Tất cả</button><button data-pick="on">Chờ xem lại</button><button data-pick="on">Làm dở</button></div>
+      <button class="btn btn-line btn-sm"><i data-i="share" class="sm"></i>Chia sẻ</button>
+    </div>
+
+    <div class="card" style="background:var(--sky-tint);box-shadow:none">
+      <div class="card-title"><h3>So sánh 2 lần làm Đề 1</h3><span class="new-tag">Mới</span><span class="link" style="color:var(--sky-deep)">Đóng</span></div>
+      <div class="cmp">
+        <div class="card"><div class="tiny faint">Lần 1 · 05/11 · 52 phút</div><div class="num" style="font-size:34px;margin-top:6px">72</div></div>
+        <div class="card"><div class="tiny faint">Lần 2 · 25/11 · 41 phút</div><div class="num" style="font-size:34px;margin-top:6px;color:var(--leaf-deep)">84 <span class="small" style="font-family:var(--font)">▲ 12</span></div></div>
+      </div>
+      <table class="cmp-table">
+        <tr><td class="faint">Câu</td><td class="faint">Lần 1</td><td class="faint">Lần 2</td></tr>
+        <tr><td>Câu 6 · Đếm hình</td><td class="no">✕</td><td class="ok">✓</td></tr>
+        <tr><td>Câu 13 · Logic</td><td class="no">✕</td><td class="ok">✓</td></tr>
+        <tr><td>Câu 21 · Tổ hợp</td><td class="no">✕</td><td class="no">✕</td></tr>
+      </table>
+    </div>
+
+    <div class="month">Tháng 11 · 2026</div>
+    <a class="h-row" href="practice.html"><div class="h-date"><b>29</b><span>Th 7</span></div><div class="h-main"><h3>TIMO Lớp 2 · Loại · Đề 4</h3><div class="m"><span>Đang làm · 3/25 câu</span><span>6 phút</span></div></div><span></span><span class="pill pill-sky">Làm tiếp</span></a>
+    <a class="h-row" href="review.html"><div class="h-date"><b>29</b><span>Th 7</span></div><div class="h-main"><h3>TIMO Lớp 2 · Loại · Đề 3</h3><div class="m"><span>48 phút</span><span>6 câu cùng xem lại</span><span>2 câu đánh dấu</span></div></div><svg class="spark" viewBox="0 0 90 34"><path d="M2 26 30 20 60 14 88 8" fill="none" stroke="#1E8A5A" stroke-width="2.5" stroke-linecap="round"/></svg><div class="h-score"><span class="num">78</span><small>/100</small><div><span class="pill pill-sun">Chờ xem lại</span></div></div></a>
+    <a class="h-row" href="review.html"><div class="h-date"><b>25</b><span>Th 3</span></div><div class="h-main"><h3>TIMO Lớp 2 · Loại · Đề 1 <span class="pill pill-gray">Lần 2</span></h3><div class="m"><span>41 phút</span><span>Mẹ đã xem lại</span></div></div><svg class="spark" viewBox="0 0 90 34"><path d="M2 24 88 6" fill="none" stroke="#1E8A5A" stroke-width="2.5" stroke-linecap="round"/></svg><div class="h-score"><span class="num">84</span><small>/100</small><div><span class="pill pill-leaf">Đã xem lại</span></div></div></a>
+    <a class="h-row" href="review.html"><div class="h-date"><b>19</b><span>Th 4</span></div><div class="h-main"><h3>TIMO Lớp 2 · Loại · Đề 2</h3><div class="m"><span>55 phút</span><span>Thi thử</span></div></div><span></span><div class="h-score"><span class="num">70</span><small>/100</small><div><span class="pill pill-leaf">Đã xem lại</span></div></div></a>
+    <a class="h-row" href="review.html"><div class="h-date"><b>05</b><span>Th 4</span></div><div class="h-main"><h3>TIMO Lớp 2 · Loại · Đề 1</h3><div class="m"><span>52 phút</span></div></div><span></span><div class="h-score"><span class="num">72</span><small>/100</small><div><span class="pill pill-leaf">Đã xem lại</span></div></div></a>
+    <div class="note">Mới: nhóm theo tháng, lọc theo trạng thái, đánh dấu "Lần 2", so sánh từng câu giữa 2 lần làm cùng một đề, và chia sẻ kết quả chỉ-xem với người thân/giáo viên.</div>
+    <p class="tiny faint" style="margin-top:20px">Bố mẹ có thể xoá lịch sử hoặc hồ sơ của con bất cứ lúc nào trong <a href="settings.html" style="color:var(--leaf-deep)">Cài đặt</a>.</p>
+  </div></main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

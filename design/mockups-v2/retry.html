@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn câu sai · Luyện đề cùng con</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .quiz { max-width: 760px; margin: 0 auto; }
+  .dots { display: flex; gap: 8px; margin: 4px 0 20px; }
+  .dots i { flex: 1; height: 8px; border-radius: 999px; background: var(--paper-2); }
+  .dots i.ok { background: var(--leaf); } .dots i.cur { background: var(--ink); }
+  .qcard { background: var(--card); border-radius: 28px; box-shadow: var(--shadow); padding: 28px 30px; }
+  .from { font-size: 12px; color: var(--ink-3); display: flex; gap: 6px; align-items: center; }
+  .qt { font-size: 21px; line-height: 1.5; margin-top: 12px; }
+  .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 22px; }
+  .opt { display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 10px 16px; border-radius: 18px; border: 2px solid var(--line); font-size: 18px; font-weight: 500; text-align: left; }
+  .opt .k { width: 32px; height: 32px; border-radius: 10px; background: var(--paper-2); display: grid; place-items: center; font-weight: 700; font-size: 14px; color: var(--ink-2); }
+  .opt.right { border-color: var(--leaf); background: var(--leaf-tint); }
+  .opt.right .k { background: var(--leaf); color: #fff; }
+  .opt.dim { opacity: .5; }
+  .feedback { margin-top: 20px; border-radius: 22px; background: var(--leaf); color: #fff; padding: 20px 22px; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; }
+  .feedback .ico { width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,.18); display: grid; place-items: center; }
+  .feedback h3 { font-size: 20px; }
+  .feedback p { opacity: .92; margin-top: 4px; }
+  .feedback .why { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.12); font-size: 14px; }
+  .actions { display: flex; gap: 12px; margin-top: 18px; justify-content: flex-end; }
+  .try { margin-top: 26px; }
+  .try .feedback { background: var(--sun-tint); color: var(--ink); }
+  .try .feedback .ico { background: var(--sun); color: #3D2A00; }
+  .try .feedback p { color: var(--ink-2); }
+  @media (max-width: 640px) { .opts { grid-template-columns: 1fr; } .qcard { padding: 22px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside data-nav="child" data-active="retry"></aside>
+  <main class="main"><div class="quiz">
+    <div class="topbar">
+      <div><h1>Ôn câu sai</h1><div class="sub">Câu 3 / 6 · làm đúng 2 lần liền là câu đó "nở hoa" 🌸</div></div>
+      <span class="spacer"></span><span class="chip"><i data-i="star" class="sm"></i>+4 sao</span>
+    </div>
+    <div class="dots"><i class="ok"></i><i class="ok"></i><i class="cur"></i><i></i><i></i><i></i></div>
+
+    <article class="qcard">
+      <div class="from"><i data-i="retry" class="sm"></i>Từ Đề 2 · Câu 22 · Tổ hợp · Con sai lần trước</div>
+      <p class="qt">Tom has 4 different fruits: an apple, a banana, a pear and a mango. In how many ways can he choose <b>2 fruits</b>?</p>
+      <div class="opts">
+        <button class="opt dim"><span class="k">A</span>4</button>
+        <button class="opt right"><span class="k">B</span>6</button>
+        <button class="opt dim"><span class="k">C</span>8</button>
+        <button class="opt dim"><span class="k">D</span>12</button>
+      </div>
+      <div class="feedback">
+        <div class="ico"><i data-i="check" class="lg"></i></div>
+        <div>
+          <h3>Đúng rồi! Lần trước con chọn 8, lần này con đã hiểu bài.</h3>
+          <p>Còn 1 lần đúng nữa là câu này nở hoa.</p>
+          <div class="why"><b>Vì sao?</b> Ghép từng cặp: Táo–Chuối, Táo–Lê, Táo–Xoài, Chuối–Lê, Chuối–Xoài, Lê–Xoài = 6 cách. "Táo–Chuối" và "Chuối–Táo" là một cách.</div>
+        </div>
+      </div>
+      <div class="actions"><button class="btn btn-ghost"><i data-i="sound" class="sm"></i>Nghe giải thích</button><button class="btn btn-primary btn-lg">Câu tiếp<i data-i="right" class="sm"></i></button></div>
+    </article>
+
+    <div class="try">
+      <div class="tiny faint" style="margin-bottom:8px">Trạng thái khi con trả lời chưa đúng:</div>
+      <div class="feedback">
+        <div class="ico"><i data-i="bulb" class="lg"></i></div>
+        <div><h3>Gần đúng rồi, thử lại nhé!</h3><p>Gợi ý: hai cách "Táo–Chuối" và "Chuối–Táo" có khác nhau không?</p>
+          <div class="row" style="margin-top:12px"><button class="btn btn-sm btn-sun">Thử lại</button><button class="btn btn-sm btn-ghost">Xem cách giải</button></div></div>
+      </div>
+    </div>
+    <div class="note">Mới (roadmap Phase 2): "Ôn câu sai" gom các câu con làm chưa đúng thành bài ngắn, phản hồi ngay, gợi ý trước khi cho xem lời giải. Câu được "tốt nghiệp" sau 2 lần đúng liên tiếp (lặp lại ngắt quãng).</div>
+  </div></main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

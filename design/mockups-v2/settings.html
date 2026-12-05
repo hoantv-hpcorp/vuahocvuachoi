@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gia đình & cài đặt · Luyện đề cùng con</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .prof { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .prof:last-of-type { border: 0; }
+  .prof .face { width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center; font-size: 28px; }
+  .prof b { display: block; }
+  .set { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .set:last-child { border: 0; }
+  .set .t { flex: 1; }
+  .set .t b { display: block; font-size: 14.5px; font-weight: 600; }
+  .set .t span { font-size: 13px; color: var(--ink-3); }
+  .sw { width: 46px; height: 28px; border-radius: 999px; background: var(--line-2); position: relative; flex: none; }
+  .sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: left .15s; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .sw.on { background: var(--leaf); }
+  .sw.on::after { left: 21px; }
+  .stepper { display: inline-flex; align-items: center; gap: 4px; background: var(--paper-2); border-radius: 12px; padding: 4px; }
+  .stepper button { width: 32px; height: 32px; border-radius: 9px; background: var(--card); font-weight: 700; }
+  .stepper b { min-width: 34px; text-align: center; }
+  .share-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+  .danger { color: var(--berry-deep); }
+  @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside data-nav="parent" data-active="settings"></aside>
+  <main class="main"><div class="wrap">
+    <div class="topbar"><div><h1>Gia đình & cài đặt</h1><div class="sub">Tài khoản: mẹ Na · Đăng nhập bằng Google</div></div></div>
+    <div class="layout">
+      <div class="stack" style="gap:18px">
+        <div class="card">
+          <div class="card-title"><h2>Các con</h2><button class="btn btn-sm btn-soft" style="margin-left:auto"><i data-i="plus" class="sm"></i>Thêm con</button></div>
+          <div class="prof"><div class="face" style="background:var(--sun-tint)">🦊</div><div style="flex:1"><b>Na</b><span class="small faint">Lớp 2 · từ tháng 9/2026</span></div><button class="btn btn-sm btn-line">Sửa</button></div>
+          <div class="prof"><div class="face" style="background:var(--sky-tint)">🐢</div><div style="flex:1"><b>Bin</b><span class="small faint">Lớp 4 · từ tháng 11/2026</span></div><button class="btn btn-sm btn-line">Sửa</button></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><h2>Chia sẻ kết quả</h2><span class="new-tag">Mới</span></div>
+          <p class="small muted">Người được mời chỉ xem được kết quả, không sửa điểm.</p>
+          <div class="share-row"><span class="avatar av-sky">B</span><div style="flex:1"><b class="small">Bố Na</b><div class="tiny faint">Có thể xem lại & sửa điểm</div></div><span class="pill pill-leaf">Phụ huynh</span></div>
+          <div class="share-row"><span class="avatar av-plum">C</span><div style="flex:1"><b class="small">Cô Lan (gia sư)</b><div class="tiny faint">Chỉ xem · Na</div></div><span class="pill pill-gray">Chỉ xem</span></div>
+          <button class="btn btn-line btn-sm" style="margin-top:6px"><i data-i="mail" class="sm"></i>Mời qua email</button>
+        </div>
+        <div class="card">
+          <div class="card-title"><h2>Báo cáo hằng tuần</h2><span class="new-tag">Mới</span></div>
+          <div class="set"><div class="t"><b>Gửi email tóm tắt mỗi Chủ Nhật</b><span>Số đề, điểm, chủ đề cần luyện của từng con</span></div><button class="sw on" data-toggle-class="on"></button></div>
+          <div class="set"><div class="t"><b>Thông báo khi con nộp bài</b><span>Để bố mẹ xem lại ngay khi còn nhớ bài</span></div><button class="sw" data-toggle-class="on"></button></div>
+        </div>
+      </div>
+
+      <div class="stack" style="gap:18px">
+        <div class="card">
+          <div class="card-title"><h2>Cài đặt học cho Na</h2><div class="seg" style="margin-left:auto"><button class="on" data-pick="on">Na</button><button data-pick="on">Bin</button></div></div>
+          <div class="set"><div class="t"><b>Mục tiêu mỗi ngày</b><span>Số câu con cần làm để "tưới hoa"</span></div><div class="stepper"><button>−</button><b>10</b><button>+</button></div></div>
+          <div class="set"><div class="t"><b>Cho phép gợi ý khi làm đề</b><span>Hiện thay cho câu hỏi bật/tắt mỗi lần vào đề</span></div><button class="sw on" data-toggle-class="on"></button></div>
+          <div class="set"><div class="t"><b>Nút dịch đề sang tiếng Việt (VI)</b><span>Tắt khi con muốn luyện như thi thật</span></div><button class="sw on" data-toggle-class="on"></button></div>
+          <div class="set"><div class="t"><b>Đọc to đề bài</b><span>Phù hợp với lớp 1–2</span></div><button class="sw on" data-toggle-class="on"></button></div>
+          <div class="set"><div class="t"><b>Ngôn ngữ lời giải AI</b><span>Ngôn ngữ cho Giải thích đề & Cách giải</span></div><select class="input" style="height:40px"><option>Tiếng Việt</option><option>English</option><option>Song ngữ</option></select></div>
+          <div class="set"><div class="t"><b>Cỡ chữ đề bài</b></div><div class="seg"><button data-pick="on">A</button><button class="on" data-pick="on" style="font-size:15px">A</button><button data-pick="on" style="font-size:18px">A</button></div></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><h2>Bảo mật & dữ liệu</h2></div>
+          <div class="set"><div class="t"><b>Mã PIN bố mẹ</b><span>Đã bật · đổi lần cuối 12/11</span></div><button class="btn btn-sm btn-line">Đổi mã</button></div>
+          <div class="set"><div class="t"><b>Tải dữ liệu của gia đình</b><span>Tệp CSV gồm mọi bài làm</span></div><button class="btn btn-sm btn-line">Tải về</button></div>
+          <div class="set"><div class="t"><b class="danger">Xoá lịch sử của Na</b><span>Không thể khôi phục</span></div><button class="btn btn-sm btn-ghost danger">Xoá…</button></div>
+          <div class="set"><div class="t"><b>Đăng xuất</b></div><button class="btn btn-sm btn-ghost"><i data-i="logout" class="sm"></i></button></div>
+        </div>
+      </div>
+    </div>
+    <div class="note">Gom các cài đặt đang nằm rải rác (hỏi gợi ý mỗi lần vào đề, xoá lịch sử ở trang lịch sử, quyền riêng tư) về một chỗ, kèm các tính năng mới: mục tiêu hằng ngày, chia sẻ chỉ-xem, email tuần, ngôn ngữ lời giải AI, cỡ chữ, tải dữ liệu.</div>
+  </div></main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
